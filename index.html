@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLR Beroeps2 // Individuele Sprint &amp; Bewijs Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --glr-green: #76B800;
+      --glr-lime: #A6E22E;
+      --carbon-black: #111111;
+      --pure-black: #000000;
+      --cobalt: #002BFF;
+      --white: #FFFFFF;
+      --surface: #F4F4F6;
+      --gray-border: #E5E7EB;
+      --muted: #4B5563;
+      --alert-red: #D7192A;
+      --alert-red-bg: #FFF1F2;
+      --warn-amber: #F59E0B;
+      --warn-amber-text: #92400E;
+      --warn-amber-bg: #FFFBEB;
+      --ok-green-bg: #F3FAE6;
+      --cobalt-bg: #EEF2FF;
+
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+
+      --border-crisp: 1px solid #111111;
+      --border-heavy: 2px solid #111111;
+      --shadow-black: 4px 4px 0px 0px #111111;
+      --shadow-green: 4px 4px 0px 0px #76B800;
+      --shadow-red: 4px 4px 0px 0px #D7192A;
+      --shadow-amber: 4px 4px 0px 0px #F59E0B;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--carbon-black);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      letter-spacing: -0.02em;
+      margin-top: 0;
+      color: var(--pure-black);
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+      font-weight: 600;
+    }
+
+    a:hover {
+      background-color: var(--glr-lime);
+      color: var(--pure-black);
+    }
+
+    .topbar {
+      background-color: var(--pure-black);
+      color: var(--white);
+      border-bottom: 3px solid var(--glr-green);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tactical-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      background-color: var(--glr-green);
+      color: var(--pure-black);
+      border: 1px solid var(--glr-lime);
+    }
+
+    .topbar-title {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin: 0;
+    }
+
+    .autosave-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #D1D5DB;
+      background-color: var(--carbon-black);
+      border: 1px solid #374151;
+      padding: 3px 8px;
+    }
+
+    .status-square {
+      width: 8px;
+      height: 8px;
+      background-color: var(--glr-lime);
+      display: inline-block;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid #4B5563;
+      background-color: var(--carbon-black);
+    }
+
+    .mode-btn {
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 12px;
+      background-color: var(--carbon-black);
+      color: #D1D5DB;
+      border: none;
+      border-right: 1px solid #4B5563;
+      cursor: pointer;
+      transition: background-color 0.1s ease, color 0.1s ease;
+    }
+
+    .mode-btn:last-child {
+      border-right: none;
+    }
+
+    .mode-btn:hover {
+      background-color: #1F2937;
+      color: var(--white);
+    }
+
+    .mode-btn.active {
+      background-color: var(--glr-green);
+      color: var(--pure-black);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-select {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--glr-lime);
+      color: var(--pure-black);
+      border: 2px solid var(--white);
+      padding: 7px 10px;
+      cursor: pointer;
+      width: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 16px;
+      background-color: var(--white);
+      color: var(--pure-black);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-black);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-green);
+      background-color: #FAFAFA;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #111111;
+    }
+
+    .btn-primary {
+      background-color: var(--glr-green);
+      color: var(--pure-black);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--glr-lime);
+      box-shadow: var(--shadow-black);
+    }
+
+    .btn-cobalt {
+      background-color: var(--cobalt);
+      color: var(--white);
+    }
+
+    .btn-cobalt:hover {
+      background-color: #1D4ED8;
+      color: var(--white);
+      box-shadow: var(--shadow-black);
+    }
+
+    .btn-dark-ghost {
+      background-color: var(--carbon-black);
+      color: var(--white);
+      border: 1px solid #4B5563;
+      box-shadow: none;
+      padding: 7px 12px;
+      font-size: 0.74rem;
+    }
+
+    .btn-dark-ghost:hover {
+      border-color: var(--alert-red);
+      background-color: var(--alert-red);
+      color: var(--white);
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      box-shadow: 2px 2px 0px 0px #111111;
+    }
+
+    .svg-icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .inline-confirm-bar {
+      background-color: var(--alert-red-bg);
+      border-bottom: 2px solid var(--alert-red);
+      padding: 12px 20px;
+      display: none;
+    }
+
+    .inline-confirm-bar.visible {
+      display: block;
+    }
+
+    .inline-confirm-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quick-return-banner {
+      background-color: var(--cobalt);
+      color: var(--white);
+      border-bottom: var(--border-heavy);
+      padding: 10px 20px;
+      display: none;
+    }
+
+    .quick-return-banner.visible {
+      display: block;
+    }
+
+    .quick-return-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stepper-shell {
+      background-color: var(--white);
+      border-bottom: var(--border-heavy);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--gray-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--glr-green);
+      width: 25%;
+      transition: width 0.2s ease;
+    }
+
+    .stepper-nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      border-left: var(--border-crisp);
+    }
+
+    .step-tab {
+      background-color: var(--white);
+      border: none;
+      border-right: var(--border-crisp);
+      border-bottom: var(--border-crisp);
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background-color 0.1s ease;
+    }
+
+    .step-tab:hover {
+      background-color: var(--surface);
+    }
+
+    .step-tab.active {
+      background-color: var(--carbon-black);
+      color: var(--white);
+      box-shadow: inset 0 -4px 0 0 var(--glr-green);
+    }
+
+    .step-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .step-index {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .step-tab.active .step-index {
+      color: var(--glr-lime);
+    }
+
+    .step-state {
+      font-family: var(--font-head);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 1px 6px;
+      border: 1px solid var(--carbon-black);
+      background-color: var(--gray-border);
+      color: var(--carbon-black);
+    }
+
+    .step-state.ok {
+      background-color: var(--glr-lime);
+      color: var(--pure-black);
+    }
+
+    .step-tab-label {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .wizard-main {
+      max-width: 880px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+
+    .wizard-card {
+      background-color: var(--white);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-black);
+      padding: 28px;
+    }
+
+    .step-eyebrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-tag {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background-color: var(--carbon-black);
+      color: var(--glr-lime);
+      padding: 3px 8px;
+    }
+
+    .time-estimate {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .step-heading {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .step-subtitle {
+      color: var(--muted);
+      margin-top: 0;
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+      border-bottom: var(--border-crisp);
+      padding-bottom: 16px;
+    }
+
+    .question-block {
+      margin-bottom: 20px;
+    }
+
+    .question-label {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 7px;
+      color: var(--pure-black);
+    }
+
+    .field-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--pure-black);
+      background-color: var(--white);
+      border: var(--border-crisp);
+      outline: none;
+      transition: box-shadow 0.1s ease, border-color 0.1s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border: var(--border-heavy);
+      border-color: var(--cobalt);
+      box-shadow: 4px 4px 0px 0px var(--glr-lime);
+      padding: 9px 11px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-task {
+      display: grid;
+      grid-template-columns: 1.6fr 0.7fr 1.4fr;
+      gap: 12px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+
+    .choice-card {
+      border: var(--border-crisp);
+      background-color: var(--white);
+      padding: 13px 15px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .choice-card:hover {
+      background-color: var(--surface);
+      box-shadow: 3px 3px 0px 0px var(--carbon-black);
+    }
+
+    .choice-card.selected {
+      border: var(--border-heavy);
+      background-color: var(--ok-green-bg);
+      box-shadow: var(--shadow-green);
+    }
+
+    .choice-card.selected-warn {
+      border: var(--border-heavy);
+      background-color: var(--warn-amber-bg);
+      box-shadow: var(--shadow-amber);
+    }
+
+    .choice-card.selected-alert {
+      border: var(--border-heavy);
+      background-color: var(--alert-red-bg);
+      box-shadow: var(--shadow-red);
+    }
+
+    .choice-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .choice-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .radio-indicator {
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .callout {
+      border: var(--border-crisp);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .callout-cobalt {
+      background-color: var(--cobalt-bg);
+      border-left: 6px solid var(--cobalt);
+    }
+
+    .callout-green {
+      background-color: var(--ok-green-bg);
+      border-left: 6px solid var(--glr-green);
+    }
+
+    .callout-amber {
+      background-color: var(--warn-amber-bg);
+      border-left: 6px solid var(--warn-amber);
+    }
+
+    .callout-red {
+      background-color: var(--alert-red-bg);
+      border-left: 6px solid var(--alert-red);
+    }
+
+    .callout-head {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .item-box {
+      border: var(--border-crisp);
+      background-color: var(--surface);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .item-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border: 1px solid var(--carbon-black);
+      background-color: var(--white);
+      color: var(--carbon-black);
+    }
+
+    .status-pill.ok {
+      background-color: var(--glr-lime);
+      color: var(--pure-black);
+    }
+
+    .status-pill.warn {
+      background-color: var(--warn-amber-bg);
+      color: var(--warn-amber-text);
+      border-color: var(--warn-amber);
+    }
+
+    .status-pill.alert {
+      background-color: var(--alert-red-bg);
+      color: var(--alert-red);
+      border-color: var(--alert-red);
+    }
+
+    .status-pill.muted {
+      background-color: var(--surface);
+      color: var(--muted);
+      border-color: #9CA3AF;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      background-color: var(--surface);
+      border: var(--border-crisp);
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background-color: var(--glr-lime);
+    }
+
+    .chip-btn.active {
+      background-color: var(--carbon-black);
+      color: var(--glr-lime);
+    }
+
+    .pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .budget-meter-track {
+      width: 100%;
+      height: 20px;
+      background-color: var(--gray-border);
+      border: var(--border-crisp);
+      margin: 10px 0 12px 0;
+    }
+
+    .budget-meter-fill {
+      height: 100%;
+      background-color: var(--glr-green);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .budget-meter-fill.warn {
+      background-color: var(--warn-amber);
+    }
+
+    .budget-meter-fill.alert {
+      background-color: var(--alert-red);
+    }
+
+    .summary-section {
+      border: var(--border-crisp);
+      margin-bottom: 16px;
+      background-color: var(--white);
+    }
+
+    .summary-header {
+      background-color: var(--surface);
+      border-bottom: var(--border-crisp);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-title {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0;
+    }
+
+    .summary-body {
+      padding: 14px;
+      font-size: 0.92rem;
+    }
+
+    .summary-grid-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .meta-cell {
+      border: 1px solid var(--gray-border);
+      background-color: #FAFAFA;
+      padding: 8px 10px;
+    }
+
+    .meta-cell-label {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: block;
+    }
+
+    .meta-cell-val {
+      font-weight: 700;
+      color: var(--pure-black);
+      font-size: 0.94rem;
+    }
+
+    .summary-dl {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 8px 14px;
+      margin: 0;
+    }
+
+    .summary-dl dt {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .summary-dl dd {
+      margin: 0;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .preview-table th,
+    .preview-table td {
+      border: 1px solid var(--carbon-black);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .preview-table th {
+      background-color: var(--surface);
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .missing-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .missing-jump-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--white);
+      border: 1px solid var(--alert-red);
+      padding: 8px 12px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--alert-red);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .missing-jump-btn:hover {
+      background-color: var(--alert-red);
+      color: var(--white);
+    }
+
+    .wizard-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: var(--border-heavy);
+    }
+
+    .wizard-footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--pure-black);
+      color: var(--glr-lime);
+      border: 2px solid var(--glr-lime);
+      box-shadow: var(--shadow-black);
+      padding: 10px 16px;
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: none;
+      z-index: 200;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    #printDocument {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2,
+      .grid-task,
+      .summary-grid-meta {
+        grid-template-columns: 1fr;
+      }
+      .summary-dl {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .summary-dl dd {
+        margin-bottom: 8px;
+      }
+      .wizard-card {
+        padding: 18px;
+      }
+      .topbar {
+        position: static;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        font-size: 9.5pt;
+        line-height: 1.35;
+        color: #000000 !important;
+      }
+
+      .topbar,
+      .inline-confirm-bar,
+      .quick-return-banner,
+      .stepper-shell,
+      .wizard-main,
+      .toast {
+        display: none !important;
+      }
+
+      #printDocument {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-header {
+        border: 2px solid #000000;
+        border-left: 10px solid #76B800;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .print-title {
+        font-family: var(--font-head);
+        font-size: 13pt;
+        font-weight: 700;
+        margin: 2px 0 0 0;
+      }
+
+      .print-meta-table,
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+      }
+
+      .print-meta-table th,
+      .print-meta-table td,
+      .print-table th,
+      .print-table td {
+        border: 1px solid #111111;
+        padding: 5px 7px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 9pt;
+      }
+
+      .print-meta-table th,
+      .print-table th {
+        background-color: #F4F4F6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-family: var(--font-head);
+        font-size: 7.8pt;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .print-section-head {
+        background-color: #111111 !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-family: var(--font-head);
+        font-size: 8.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 8px;
+        margin-bottom: 0;
+        border: 1px solid #111111;
+        border-bottom: none;
+      }
+
+      .print-box {
+        border: 1px solid #111111;
+        padding: 7px 9px;
+        margin-bottom: 10px;
+      }
+
+      .print-link {
+        color: #002BFF !important;
+        text-decoration: underline !important;
+        text-underline-offset: 3px;
+        font-size: 8.2pt;
+        word-break: break-all;
+      }
+
+      .print-footer {
+        margin-top: 10px;
+        padding-top: 6px;
+        border-top: 2px solid #111111;
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-head);
+        font-size: 7.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #4B5563;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand-group">
+          <span class="tactical-badge">GLR // BEROEPS2</span>
+          <h1 class="topbar-title">INDIVIDUELE SPRINT &amp; BEWIJS GENERATOR</h1>
+          <span class="autosave-status">
+            <span class="status-square"></span>
+            <span id="autosaveLabel">OPGESLAGEN IN BROWSER</span>
+          </span>
+        </div>
+
+        <div class="topbar-controls">
+          <label for="exampleSelector" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Voorbeeld laden: Poppodium Baroeg</label>
+          <select id="exampleSelector" class="demo-select" aria-label="Voorbeeld laden: Poppodium Baroeg">
+            <option value="">VOORBEELD LADEN: POPPODIUM BAROEG</option>
+            <option value="demo1">Demo 1: Reguliere dev-bijdrage (PR + API)</option>
+            <option value="demo2">Demo 2: Docs-as-Code bijdrage (Figma/Test in /docs)</option>
+            <option value="demo3">Demo 3: Ziekte &amp; Professionele Overdracht</option>
+          </select>
+
+          <button type="button" class="btn btn-dark-ghost" id="btnTriggerReset">
+            <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            Wis formulier
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-row">
+        <div class="mode-switcher" role="group" aria-label="Kies sprintmodus">
+          <button type="button" class="mode-btn" id="modeBtnKickoff" data-header-mode="kickoff">
+            Kickoff Sprint 1 (Alleen plannen)
+          </button>
+          <button type="button" class="mode-btn" id="modeBtnWeekly" data-header-mode="weekly">
+            Wekelijkse Donderdag-Wissel (Review + Nieuwe Sprint)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="inline-confirm-bar" id="resetConfirmBar" role="region" aria-label="Bevestig wissen">
+    <div class="inline-confirm-inner">
+      <div style="font-weight:700; color:var(--alert-red); font-family:var(--font-head); font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em;">
+        [BEVESTIG ACTIE] Alle ingevulde gegevens wissen en terugkeren naar Stap 01?
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-sm" id="btnCancelReset">Annuleren</button>
+        <button type="button" class="btn btn-sm" style="background:var(--alert-red); color:#FFF; border-color:#111;" id="btnConfirmReset">Ja, wis formulier</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-return-banner" id="quickReturnBanner">
+    <div class="quick-return-inner">
+      <span style="font-family:var(--font-head); font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">
+        [BEWERKMODUS VANUIT EINDCONTROLE] Pas het gewenste veld aan en keer direct terug.
+      </span>
+      <button type="button" class="btn btn-sm" id="btnQuickReturnExport">
+        Terug naar Controle &amp; Export -&gt;
+      </button>
+    </div>
+  </div>
+
+  <div class="stepper-shell">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBarFill"></div>
+    </div>
+    <nav class="stepper-nav" id="stepperNav" aria-label="Stappenplan"></nav>
+  </div>
+
+  <main class="wizard-main">
+    <div class="wizard-card" id="wizardStepContainer"></div>
+  </main>
+
+  <section id="printDocument" aria-hidden="true"></section>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'glr_beroeps2_sprint_generator_v3';
+
+      var VAGUE_TERMS = [
+        'werken aan',
+        'bezig met',
+        'beginnen met',
+        'proberen',
+        'kijken naar'
+      ];
+
+      var ACTOR_TERMS = [
+        'bezoeker',
+        'gebruiker',
+        'medewerker',
+        'beheerder',
+        'vrijwilliger',
+        'klant',
+        'concertganger',
+        'admin',
+        'redacteur'
+      ];
+
+      var EVIDENCE_TYPES = [
+        'Code / Feature (PR of Commit)',
+        'Database / API',
+        'Docs-as-Code: Ontwerp in /docs',
+        'Docs-as-Code: Gebruikerstest / ERD in /docs',
+        'Bugfix / Code Review'
+      ];
+
+      var RETRO_CAUSES = [
+        'Werk te klein ingeschat (Planning)',
+        'Technisch vastgelopen en te laat hulp gevraagd (Communicatie)',
+        'Teamafspraak niet nagekomen / afhankelijkheid geblokkeerd (Samenwerking)'
+      ];
+
+      var QUICK_PLAN_CODES = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'T1', 'T2', 'T3', 'T4', 'T5'];
+
+      function getInitialState() {
+        return {
+          mode: 'weekly',
+          currentStepId: 'gegevens',
+          editingFromSummary: false,
+
+          fullName: '',
+          studentNumber: '',
+          studentClass: '',
+          projectName: '',
+          teamName: '',
+          sprintNumber: 'Sprint 2',
+
+          attendance: 'present',
+          goalOutcome: 'yes',
+          retroCause: '',
+          retroImprovement: '',
+          absenceNotified: '',
+          absenceHandover: '',
+
+          evidenceItems: [
+            { id: 'ev_1', type: 'Code / Feature (PR of Commit)', url: '', impact: '' }
+          ],
+
+          scopeCodes: '',
+          teamSprintGoal: '',
+
+          personalTasks: [
+            { id: 'tk_1', title: '', hours: 3.0, expectedProof: '' }
+          ],
+          scopeAlarmNote: ''
+        };
+      }
+
+      function getPresetState(presetKey) {
+        if (presetKey === 'demo1') {
+          return {
+            mode: 'weekly',
+            currentStepId: 'gegevens',
+            editingFromSummary: false,
+            fullName: 'Kevin de Vries',
+            studentNumber: '089412',
+            studentClass: 'CSD2A',
+            projectName: 'Poppodium Baroeg',
+            teamName: 'Team Spinoza',
+            sprintNumber: 'Sprint 2',
+            attendance: 'present',
+            goalOutcome: 'yes',
+            retroCause: '',
+            retroImprovement: '',
+            absenceNotified: '',
+            absenceHandover: '',
+            evidenceItems: [
+              {
+                id: 'ev_1',
+                type: 'Database / API',
+                url: 'https://github.com/glr-csd/baroeg-live/pull/14',
+                impact: 'Bezoekers halen nu live concertdata uit MySQL op via /api/concerts.php met een veilig PDO genre-filter.'
+              },
+              {
+                id: 'ev_2',
+                type: 'Code / Feature (PR of Commit)',
+                url: 'https://github.com/glr-csd/baroeg-live/commit/9a4b71e',
+                impact: 'SQL seed-script geladen met 8 testconcerten inclusief status Uitverkocht en Geannuleerd.'
+              }
+            ],
+            scopeCodes: 'E2 + E6 / Test T1',
+            teamSprintGoal: 'Aan het einde van deze sprint kan een bezoeker op zijn telefoon vanuit de concertagenda doorklikken naar een werkende concertdetailpagina met deur-open tijd, prijzen, FFO-tags en statusbadge uit MySQL.',
+            personalTasks: [
+              {
+                id: 'tk_1',
+                title: 'PHP detail-endpoint /api/concert-detail.php bouwen met PDO prepared statement op concert-ID',
+                hours: 2.5,
+                expectedProof: 'Goedgekeurde PR naar main met werkende JSON-output en nette 404-afhandeling'
+              },
+              {
+                id: 'tk_2',
+                title: 'Statusbadge-weergave koppelen op detailpagina en testen op 375px weergave',
+                hours: 1.5,
+                expectedProof: 'Commit in /public/js/detail.js getest volgens scenario T1'
+              }
+            ],
+            scopeAlarmNote: ''
+          };
+        }
+
+        if (presetKey === 'demo2') {
+          return {
+            mode: 'weekly',
+            currentStepId: 'gegevens',
+            editingFromSummary: false,
+            fullName: 'Lisa Vermeer',
+            studentNumber: '089534',
+            studentClass: 'CSD2A',
+            projectName: 'Poppodium Baroeg',
+            teamName: 'Team Spinoza',
+            sprintNumber: 'Sprint 2',
+            attendance: 'present',
+            goalOutcome: 'partial',
+            retroCause: 'Werk te klein ingeschat (Planning)',
+            retroImprovement: 'We pakken maximaal twee MoSCoW-eisen op en voegen donderdag het eerste lesuur direct alle branches samen.',
+            absenceNotified: '',
+            absenceHandover: '',
+            evidenceItems: [
+              {
+                id: 'ev_1',
+                type: 'Docs-as-Code: Gebruikerstest / ERD in /docs',
+                url: 'https://github.com/glr-csd/baroeg-live/pull/16',
+                impact: 'Vijf gebruikerstesten (T1 en T2) op smartphone gedocumenteerd in /docs/testrapport.md inclusief verbeterpunten.'
+              },
+              {
+                id: 'ev_2',
+                type: 'Docs-as-Code: Ontwerp in /docs',
+                url: 'https://github.com/glr-csd/baroeg-live/blob/main/docs/design/detail-375px.png',
+                impact: 'Aangescherpt hi-fi mobiel scherm voor de concertdetailpagina met hoog-contrast statusbadges gecommit.'
+              }
+            ],
+            scopeCodes: 'E2 + E3 / Test T2',
+            teamSprintGoal: 'Aan het einde van deze sprint kan een nieuwe bezoeker op zijn smartphone binnen twee tikken via de compacte ondernavigatie de praktische bezoekersinformatie (route naar Spinozaweg 300 en tijden) bekijken.',
+            personalTasks: [
+              {
+                id: 'tk_1',
+                title: 'Mobile-first HTML/CSS bouwen voor de ondernavigatie (4 knoppen) en bezoekersinfo-pagina',
+                hours: 3.0,
+                expectedProof: 'PR naar main met responsive CSS op 375px en desktop-opschaling'
+              },
+              {
+                id: 'tk_2',
+                title: 'Kleurcontrast-check op statusbadges uitvoeren en vastleggen in /docs/testrapport.md',
+                hours: 1.0,
+                expectedProof: 'Docs-as-Code commit in /docs/testrapport.md'
+              }
+            ],
+            scopeAlarmNote: 'Dinsdag kort checken met docent of de kaart naar Spinozaweg 300 als statische kaart of externe OV-link mag.'
+          };
+        }
+
+        return {
+          mode: 'weekly',
+          currentStepId: 'gegevens',
+          editingFromSummary: false,
+          fullName: 'Timo Bakker',
+          studentNumber: '089601',
+          studentClass: 'CSD2B',
+          projectName: 'Poppodium Baroeg',
+          teamName: 'Team Hardcore',
+          sprintNumber: 'Sprint 2',
+          attendance: 'absent_full',
+          goalOutcome: 'partial',
+          retroCause: 'Werk te klein ingeschat (Planning)',
+          retroImprovement: 'Bij ziekmelding schrappen we dinsdag direct de zoekbalk-uitbreiding in overleg met de docent zodat de basisagenda wel live staat.',
+          absenceNotified: 'Dinsdagochtend om 08:15 ziekgemeld bij het GLR en om 08:20 direct gemeld in ons Teams-groepskanaal en via chat bij de docent Beroeps2.',
+          absenceHandover: 'Mijn lokale opzet op branch feature/genre-chips gepusht naar GitHub en in GitHub Issue #7 genoteerd welke functie nog gekoppeld moest worden door mijn teamgenoot.',
+          evidenceItems: [
+            {
+              id: 'ev_1',
+              type: 'Code / Feature (PR of Commit)',
+              url: 'https://github.com/glr-csd/baroeg-hardcore/issues/7',
+              impact: 'Overdrachtsnotitie en tussenstand van branch feature/genre-chips gedeeld zodat het team niet geblokkeerd raakte.'
+            }
+          ],
+          scopeCodes: 'E4 + E5 / Test T4',
+          teamSprintGoal: 'Aan het einde van deze sprint kan een ingelogde medewerker van Baroeg via het beheerscherm veilig inloggen en met een klik de status van een concert op Uitverkocht of Geannuleerd zetten.',
+          personalTasks: [
+            {
+              id: 'tk_1',
+              title: 'PHP sessie-inlogsysteem bouwen voor /admin met password_verify() en rolcontrole',
+              hours: 3.5,
+              expectedProof: 'Goedgekeurde PR waarbij niet-ingelogde bezoekers op /admin direct worden tegengehouden (Test T5)'
+            }
+          ],
+          scopeAlarmNote: 'Dinsdag eerste kwartier samen met teamgenoot de huidige main-branch lokaal werkend trekken na ziekte.'
+        };
+      }
+
+      var state = loadState();
+      var toastTimer = null;
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getInitialState();
+          var parsed = JSON.parse(raw);
+          var base = getInitialState();
+          var merged = Object.assign({}, base, parsed);
+          if (!Array.isArray(merged.evidenceItems) || merged.evidenceItems.length === 0) {
+            merged.evidenceItems = [{ id: 'ev_1', type: EVIDENCE_TYPES[0], url: '', impact: '' }];
+          }
+          if (!Array.isArray(merged.personalTasks) || merged.personalTasks.length === 0) {
+            merged.personalTasks = [{ id: 'tk_1', title: '', hours: 3.0, expectedProof: '' }];
+          }
+          return merged;
+        } catch (err) {
+          return getInitialState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          var lbl = document.getElementById('autosaveLabel');
+          if (lbl) {
+            var now = new Date();
+            var hh = String(now.getHours()).padStart(2, '0');
+            var mm = String(now.getMinutes()).padStart(2, '0');
+            lbl.textContent = 'OPGESLAGEN (' + hh + ':' + mm + ')';
+          }
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toastBox');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 3000);
+      }
+
+      function copyToClipboard(text, message) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        try {
+          document.execCommand('copy');
+          showToast(message);
+        } catch (e) {
+          showToast('[KOPIEREN NIET GELUKT]');
+        }
+        document.body.removeChild(area);
+      }
+
+      function getStepsForMode() {
+        if (state.mode === 'kickoff') {
+          return [
+            { id: 'gegevens', num: '01', label: 'Student & Project', time: '~1 MIN' },
+            { id: 'sprintdoel', num: '02', label: 'Nieuw Sprintdoel', time: '~2 MIN' },
+            { id: 'taken', num: '03', label: 'Persoonlijke Bouwtaak', time: '~2 MIN' },
+            { id: 'export', num: '04', label: 'Controle & Export', time: 'GEREED' }
+          ];
+        }
+        return [
+          { id: 'gegevens', num: '01', label: 'Student & Project', time: '~1 MIN' },
+          { id: 'review', num: '02', label: 'Aanwezigheid & Review', time: '~1.5 MIN' },
+          { id: 'bewijs', num: '03', label: 'Individueel Git-Bewijs', time: '~2 MIN' },
+          { id: 'sprintdoel', num: '04', label: 'Nieuw Sprintdoel', time: '~2 MIN' },
+          { id: 'taken', num: '05', label: 'Persoonlijke Bouwtaak', time: '~2 MIN' },
+          { id: 'export', num: '06', label: 'Controle & Export', time: 'GEREED' }
+        ];
+      }
+
+      function validateGitHubEvidenceUrl(rawUrl) {
+        var clean = (rawUrl || '').trim();
+        if (!clean) {
+          return { valid: false, empty: true, badge: '[VOER GITHUB PR/COMMIT URL IN]' };
+        }
+        var pattern = /^https:\/\/(www\.)?github\.com\/[^/\s]+\/[^/\s]+\/(pull|commit|issues|blob)\/\S+/i;
+        if (pattern.test(clean)) {
+          return { valid: true, empty: false, badge: '[GELDIGE GIT-LINK]' };
+        }
+        return { valid: false, empty: false, badge: '[VOER GITHUB PR/COMMIT URL IN]' };
+      }
+
+      function evaluateGoalQuality(goalText) {
+        var clean = (goalText || '').trim();
+        var lower = clean.toLowerCase();
+
+        var hitVague = VAGUE_TERMS.filter(function (v) { return lower.indexOf(v) !== -1; });
+        var noVague = clean.length > 0 && hitVague.length === 0;
+        var hasActor = ACTOR_TERMS.some(function (a) { return lower.indexOf(a) !== -1; });
+        var hasTestable = clean.length >= 40;
+
+        return {
+          noVague: noVague,
+          hitVague: hitVague,
+          hasActor: hasActor,
+          hasTestable: hasTestable,
+          complete: noVague && hasActor && hasTestable
+        };
+      }
+
+      function extractRequirementCodes(text) {
+        var matches = (text || '').toUpperCase().match(/\bE\d+\b/g);
+        if (!matches) return [];
+        var unique = [];
+        matches.forEach(function (m) {
+          if (unique.indexOf(m) === -1) unique.push(m);
+        });
+        return unique;
+      }
+
+      function calculateTotalHours() {
+        return state.personalTasks.reduce(function (acc, item) {
+          var h = parseFloat(item.hours);
+          return acc + (isNaN(h) || h < 0 ? 0 : h);
+        }, 0);
+      }
+
+      function getMissingValidationItems() {
+        var missing = [];
+
+        if (!state.fullName.trim()) {
+          missing.push({ stepId: 'gegevens', fieldId: 'inpFullName', text: 'Stap 1: Vul je voor- en achternaam in' });
+        }
+        if (!state.studentNumber.trim()) {
+          missing.push({ stepId: 'gegevens', fieldId: 'inpStudentNumber', text: 'Stap 1: Vul je studentnummer in' });
+        }
+        if (!state.studentClass.trim()) {
+          missing.push({ stepId: 'gegevens', fieldId: 'inpStudentClass', text: 'Stap 1: Vul je klas in' });
+        }
+        if (!state.projectName.trim()) {
+          missing.push({ stepId: 'gegevens', fieldId: 'inpProjectName', text: 'Stap 1: Vul de projectnaam in' });
+        }
+        if (!state.teamName.trim()) {
+          missing.push({ stepId: 'gegevens', fieldId: 'inpTeamName', text: 'Stap 1: Vul je teamnaam in' });
+        }
+        if (!state.sprintNumber.trim()) {
+          missing.push({ stepId: 'gegevens', fieldId: 'selSprintNumber', text: 'Stap 1: Selecteer het sprintnummer' });
+        }
+
+        if (state.mode === 'weekly') {
+          if (state.goalOutcome === 'partial' || state.goalOutcome === 'no') {
+            if (!state.retroCause.trim()) {
+              missing.push({ stepId: 'review', fieldId: 'retroBlock', text: 'Stap 2: Selecteer de hoofdoorzaak bij de oorzaak-analyse' });
+            }
+            if (!state.retroImprovement.trim()) {
+              missing.push({ stepId: 'review', fieldId: 'inpRetroImprovement', text: 'Stap 2: Vul in wat jullie komende sprint anders doen' });
+            }
+          }
+
+          if (state.attendance === 'absent_partial' || state.attendance === 'absent_full') {
+            if (!state.absenceNotified.trim()) {
+              missing.push({ stepId: 'review', fieldId: 'inpAbsenceNotified', text: 'Stap 2: Vul in wanneer en hoe je team en docent op de hoogte zijn gebracht' });
+            }
+            if (!state.absenceHandover.trim()) {
+              missing.push({ stepId: 'review', fieldId: 'inpAbsenceHandover', text: 'Stap 2: Beschrijf hoe je jouw lopende taak hebt overgedragen' });
+            }
+          }
+
+          var transferDone = state.absenceNotified.trim().length > 0 && state.absenceHandover.trim().length > 0;
+          var validEvidenceCount = state.evidenceItems.filter(function (ev) {
+            return validateGitHubEvidenceUrl(ev.url).valid && ev.impact.trim().length >= 5;
+          }).length;
+
+          var anyInvalidNonEmpty = state.evidenceItems.some(function (ev) {
+            return ev.url.trim().length > 0 && !validateGitHubEvidenceUrl(ev.url).valid;
+          });
+
+          if (anyInvalidNonEmpty) {
+            missing.push({ stepId: 'bewijs', fieldId: 'evUrl_0', text: 'Stap 3: Corrigeer de ingevulde GitHub-URL (gebruik /pull/, /commit/, /issues/ of /blob/)' });
+          } else if (state.attendance === 'absent_full') {
+            if (!transferDone && validEvidenceCount === 0) {
+              missing.push({ stepId: 'review', fieldId: 'inpAbsenceNotified', text: 'Stap 2/3: Voltooi het Ziekte & Overdrachtsprotocol (of voeg een GitHub-link toe)' });
+            }
+          } else if (validEvidenceCount === 0) {
+            missing.push({ stepId: 'bewijs', fieldId: 'evUrl_0', text: 'Stap 3: Voeg minimaal 1 geldige GitHub PR/Commit URL + concrete impact-zin toe' });
+          }
+        }
+
+        var stepNumGoal = state.mode === 'kickoff' ? 'Stap 2' : 'Stap 4';
+        if (!state.scopeCodes.trim()) {
+          missing.push({ stepId: 'sprintdoel', fieldId: 'inpScopeCodes', text: stepNumGoal + ': Vul de gekozen MoSCoW-eis(en) en/of testcode in' });
+        }
+        var gq = evaluateGoalQuality(state.teamSprintGoal);
+        if (!gq.complete) {
+          if (gq.hitVague.length > 0) {
+            missing.push({ stepId: 'sprintdoel', fieldId: 'inpTeamSprintGoal', text: stepNumGoal + ': Verwijder vage proceswoorden (' + gq.hitVague.join(', ') + ') uit het sprintdoel' });
+          } else if (!gq.hasActor) {
+            missing.push({ stepId: 'sprintdoel', fieldId: 'inpTeamSprintGoal', text: stepNumGoal + ': Benoem een duidelijke eindgebruiker (bijv. bezoeker, medewerker) in het sprintdoel' });
+          } else {
+            missing.push({ stepId: 'sprintdoel', fieldId: 'inpTeamSprintGoal', text: stepNumGoal + ': Beschrijf een zichtbaar/testbaar sprintdoel (minimaal 40 tekens)' });
+          }
+        }
+
+        var stepNumTask = state.mode === 'kickoff' ? 'Stap 3' : 'Stap 5';
+        var validTasks = state.personalTasks.filter(function (t) {
+          var h = parseFloat(t.hours);
+          return t.title.trim().length >= 5 && t.expectedProof.trim().length >= 5 && !isNaN(h) && h >= 0.5;
+        });
+        if (validTasks.length === 0 || validTasks.length !== state.personalTasks.length) {
+          missing.push({ stepId: 'taken', fieldId: 'taskTitle_0', text: stepNumTask + ': Vul voor elke bouwtaak de titel, geschatte uren en verwacht Git-bewijs in' });
+        }
+
+        var totalHrs = calculateTotalHours();
+        if (totalHrs > 5.5) {
+          missing.push({ stepId: 'taken', fieldId: 'budgetBox', text: stepNumTask + ': Totaal aantal uren (' + totalHrs.toFixed(1) + 'u) is te hoog voor 1 week — splits of schrap een taak' });
+        }
+
+        return missing;
+      }
+
+      function isStepReady(stepId) {
+        var missing = getMissingValidationItems();
+        if (stepId === 'export') return missing.length === 0;
+        return !missing.some(function (m) { return m.stepId === stepId; });
+      }
+
+      function ensureValidCurrentStep() {
+        var steps = getStepsForMode();
+        var exists = steps.some(function (s) { return s.id === state.currentStepId; });
+        if (!exists) {
+          state.currentStepId = 'gegevens';
+        }
+      }
+
+      function goToStep(stepId, focusFieldId, fromSummary) {
+        state.currentStepId = stepId;
+        if (stepId === 'export') {
+          state.editingFromSummary = false;
+        } else if (fromSummary) {
+          state.editingFromSummary = true;
+        }
+        saveState();
+        renderAll();
+
+        if (focusFieldId) {
+          setTimeout(function () {
+            var target = document.getElementById(focusFieldId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              if (typeof target.focus === 'function') target.focus();
+            }
+          }, 50);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function renderHeaderAndStepper() {
+        var btnKickoff = document.getElementById('modeBtnKickoff');
+        var btnWeekly = document.getElementById('modeBtnWeekly');
+        btnKickoff.classList.toggle('active', state.mode === 'kickoff');
+        btnWeekly.classList.toggle('active', state.mode === 'weekly');
+
+        var quickBanner = document.getElementById('quickReturnBanner');
+        quickBanner.classList.toggle('visible', state.editingFromSummary && state.currentStepId !== 'export');
+
+        var steps = getStepsForMode();
+        var activeIdx = steps.findIndex(function (s) { return s.id === state.currentStepId; });
+        if (activeIdx < 0) activeIdx = 0;
+
+        var pct = Math.round(((activeIdx + 1) / steps.length) * 100);
+        document.getElementById('progressBarFill').style.width = pct + '%';
+
+        var nav = document.getElementById('stepperNav');
+        nav.innerHTML = steps.map(function (st) {
+          var active = st.id === state.currentStepId;
+          var ok = isStepReady(st.id);
+          return '<button type="button" class="step-tab ' + (active ? 'active' : '') + '" data-step-jump="' + st.id + '">' +
+            '<div class="step-tab-top">' +
+              '<span class="step-index">STAP ' + st.num + '</span>' +
+              '<span class="step-state ' + (ok ? 'ok' : '') + '">' + (ok ? '[OK]' : '[OPEN]') + '</span>' +
+            '</div>' +
+            '<span class="step-tab-label">' + esc(st.label) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderActiveStep() {
+        var steps = getStepsForMode();
+        var idx = steps.findIndex(function (s) { return s.id === state.currentStepId; });
+        var meta = steps[idx];
+        var total = steps.length;
+
+        var html = '';
+        if (meta.id === 'gegevens') html = buildStepGegevens(meta, total);
+        else if (meta.id === 'review') html = buildStepReview(meta, total);
+        else if (meta.id === 'bewijs') html = buildStepBewijs(meta, total);
+        else if (meta.id === 'sprintdoel') html = buildStepSprintdoel(meta, total);
+        else if (meta.id === 'taken') html = buildStepTaken(meta, total);
+        else if (meta.id === 'export') html = buildStepExport(meta, total);
+
+        var prevStep = idx > 0 ? steps[idx - 1] : null;
+        var nextStep = idx < steps.length - 1 ? steps[idx + 1] : null;
+
+        var footer = '<div class="wizard-footer">' +
+          '<div>' +
+            (prevStep
+              ? '<button type="button" class="btn" data-nav-step="' + prevStep.id + '">&lt;- Vorige: ' + esc(prevStep.label) + '</button>'
+              : '<span class="status-pill muted">[START VAN FORMULIER]</span>') +
+          '</div>' +
+          '<div class="wizard-footer-right">' +
+            (state.editingFromSummary && meta.id !== 'export'
+              ? '<button type="button" class="btn btn-cobalt" data-nav-step="export">Terug naar Controle &amp; Export</button>'
+              : '') +
+            (nextStep
+              ? '<button type="button" class="btn btn-primary" data-nav-step="' + nextStep.id + '">Volgende: ' + esc(nextStep.label) + ' -&gt;</button>'
+              : '') +
+          '</div>' +
+        '</div>';
+
+        document.getElementById('wizardStepContainer').innerHTML = html + footer;
+      }
+
+      function buildStepGegevens(meta, total) {
+        var sprints = ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4', 'Sprint 5', 'Sprint 6'];
+        var sprintOptions = sprints.map(function (sp) {
+          return '<option value="' + sp + '" ' + (state.sprintNumber === sp ? 'selected' : '') + '>' + sp + '</option>';
+        }).join('');
+        var projects = ['Poppodium Baroeg', 'GLR Crowdfunding', 'GLR Modellenbureau', 'Music Magnet Magazine', 'Yume Ramen'];
+        var projectOptions = '<option value="">-- Kies een project --</option>' + projects.map(function (p) {
+          return '<option value="' + esc(p) + '" ' + (state.projectName === p ? 'selected' : '') + '>' + esc(p) + '</option>';
+        }).join('');
+        var teams = ['YamYam Convenience', 'The Empanadas', 'Dinner Develop Solutions', '402: Payment Required', 'DMS'];
+        var teamCustom = state.teamCustom || (state.teamName && teams.indexOf(state.teamName) === -1);
+        var teamOptions = '<option value="">-- Kies een team --</option>' + teams.map(function (t) {
+          return '<option value="' + esc(t) + '" ' + (!teamCustom && state.teamName === t ? 'selected' : '') + '>' + esc(t) + '</option>';
+        }).join('') + '<option value="__custom__" ' + (teamCustom ? 'selected' : '') + '>Anders (handmatig toevoegen)...</option>';
+
+        return (
+          '<div class="step-eyebrow">' +
+            '<span class="step-tag">STAP ' + meta.num + ' VAN 0' + total + ' // STUDENT &amp; PROJECTGEGEVENS</span>' +
+            '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
+          '</div>' +
+          '<h2 class="step-heading">Jouw gegevens &amp; projectteam</h2>' +
+          '<p class="step-subtitle">Vul elk onderdeel afzonderlijk in. Deze gegevens komen bovenaan jouw individuele Sprint-PDF voor Teams Assignments te staan.</p>' +
+
+          '<div class="grid-2 question-block">' +
+            '<div>' +
+              '<label class="question-label" for="inpFullName">1. Voor- en achternaam *</label>' +
+              '<input type="text" id="inpFullName" value="' + esc(state.fullName) + '" placeholder="Bijv. Kevin de Vries">' +
+            '</div>' +
+            '<div>' +
+              '<label class="question-label" for="inpStudentNumber">2. Studentnummer *</label>' +
+              '<input type="text" id="inpStudentNumber" value="' + esc(state.studentNumber) + '" placeholder="Bijv. 089412">' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="grid-2 question-block">' +
+            '<div>' +
+              '<label class="question-label" for="inpStudentClass">3. Klas *</label>' +
+              '<input type="text" id="inpStudentClass" value="' + esc(state.studentClass) + '" placeholder="Bijv. CSD2A">' +
+            '</div>' +
+            '<div>' +
+              '<label class="question-label" for="inpProjectName">4. Project *</label>' +
+              '<select id="inpProjectName">' + projectOptions + '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="grid-2 question-block" style="margin-bottom:0;">' +
+            '<div>' +
+              '<label class="question-label" for="inpTeamName">5. Teamnaam *</label>' +
+              '<select id="selTeamName">' + teamOptions + '</select>' +
+              '<input type="text" id="inpTeamName" style="margin-top:8px;' + (teamCustom ? '' : 'display:none;') + '" value="' + esc(teamCustom ? state.teamName : '') + '" placeholder="Voer teamnaam handmatig in">' +
+            '</div>' +
+            '<div>' +
+              '<label class="question-label" for="selSprintNumber">6. Sprintnummer *</label>' +
+              '<select id="selSprintNumber">' + sprintOptions + '</select>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function buildStepReview(meta, total) {
+        var showRetro = state.goalOutcome === 'partial' || state.goalOutcome === 'no';
+        var showAbsence = state.attendance === 'absent_partial' || state.attendance === 'absent_full';
+
+        return (
+          '<div class="step-eyebrow">' +
+            '<span class="step-tag">STAP ' + meta.num + ' VAN 0' + total + ' // AANWEZIGHEID &amp; SPRINT REVIEW</span>' +
+            '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
+          '</div>' +
+          '<h2 class="step-heading">Terugblik op afgelopen sprint</h2>' +
+          '<p class="step-subtitle">Professioneel handelen betekent transparant zijn over aanwezigheid, resultaat en bijsturing.</p>' +
+
+          '<div class="question-block">' +
+            '<span class="question-label">1. Jouw aanwezigheid afgelopen sprint *</span>' +
+            '<div class="choice-grid">' +
+              '<button type="button" class="choice-card ' + (state.attendance === 'present' ? 'selected' : '') + '" data-set-attendance="present">' +
+                '<div class="choice-title">' +
+                  '<span>Aanwezig geweest</span>' +
+                  '<span class="radio-indicator">' + (state.attendance === 'present' ? '[X]' : '[ ]') + '</span>' +
+                '</div>' +
+                '<div class="choice-desc">Volledig meegedraaid tijdens de sprint.</div>' +
+              '</button>' +
+              '<button type="button" class="choice-card ' + (state.attendance === 'absent_partial' ? 'selected-warn' : '') + '" data-set-attendance="absent_partial">' +
+                '<div class="choice-title">' +
+                  '<span>Deels afwezig / ziek geweest</span>' +
+                  '<span class="radio-indicator">' + (state.attendance === 'absent_partial' ? '[X]' : '[ ]') + '</span>' +
+                '</div>' +
+                '<div class="choice-desc">Overdrachtsprotocol + geleverd Git-bewijs invullen.</div>' +
+              '</button>' +
+              '<button type="button" class="choice-card ' + (state.attendance === 'absent_full' ? 'selected-warn' : '') + '" data-set-attendance="absent_full">' +
+                '<div class="choice-title">' +
+                  '<span>Volledige sprint ziek / afwezig geweest</span>' +
+                  '<span class="radio-indicator">' + (state.attendance === 'absent_full' ? '[X]' : '[ ]') + '</span>' +
+                '</div>' +
+                '<div class="choice-desc">Verplicht Ziekte &amp; Overdrachtsprotocol invullen.</div>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+
+          (showAbsence
+            ? '<div class="callout callout-cobalt" id="absenceBlock">' +
+                '<div class="callout-head">[ZIEKTE &amp; OVERDRACHTSPROTOCOL] Professionele afstemming</div>' +
+                '<div class="question-block" style="margin-top:10px; margin-bottom:12px;">' +
+                  '<label class="question-label" for="inpAbsenceNotified">Wanneer en hoe heb je het team en de docent op de hoogte gebracht? *</label>' +
+                  '<input type="text" id="inpAbsenceNotified" value="' + esc(state.absenceNotified) + '" placeholder="Bijv. Dinsdag 08:15 ziekgemeld op school en direct gemeld in ons Teams-kanaal + docentchat.">' +
+                '</div>' +
+                '<div>' +
+                  '<label class="question-label" for="inpAbsenceHandover">Hoe heb je jouw lopende taak overgedragen (bijv. branch gepusht / issue bijgewerkt)? *</label>' +
+                  '<textarea id="inpAbsenceHandover" rows="2" placeholder="Bijv. Mijn branch feature/filter gepusht en in GitHub Issue #7 genoteerd wat mijn teamgenoot kon overnemen.">' + esc(state.absenceHandover) + '</textarea>' +
+                '</div>' +
+              '</div>'
+            : '') +
+
+          '<div class="question-block" style="margin-bottom:' + (showRetro ? '20px' : '0') + ';">' +
+            '<span class="question-label">2. Hebben jullie als team het vorige sprintdoel werkend gehaald? *</span>' +
+            '<div class="choice-grid">' +
+              '<button type="button" class="choice-card ' + (state.goalOutcome === 'yes' ? 'selected' : '') + '" data-set-outcome="yes">' +
+                '<div class="choice-title">' +
+                  '<span>JA - Werkend te demonstreren op main</span>' +
+                  '<span class="radio-indicator">' + (state.goalOutcome === 'yes' ? '[X]' : '[ ]') + '</span>' +
+                '</div>' +
+                '<div class="choice-desc">Het afgesproken sprintdoel draait foutloos.</div>' +
+              '</button>' +
+              '<button type="button" class="choice-card ' + (state.goalOutcome === 'partial' ? 'selected-warn' : '') + '" data-set-outcome="partial">' +
+                '<div class="choice-title">' +
+                  '<span>DEELS - Basis werkt, onderdeel doorgeschoven</span>' +
+                  '<span class="radio-indicator">' + (state.goalOutcome === 'partial' ? '[X]' : '[ ]') + '</span>' +
+                '</div>' +
+                '<div class="choice-desc">Kern werkt deels of scope is bijgesteld.</div>' +
+              '</button>' +
+              '<button type="button" class="choice-card ' + (state.goalOutcome === 'no' ? 'selected-alert' : '') + '" data-set-outcome="no">' +
+                '<div class="choice-title">' +
+                  '<span>NEE - Niet werkend gekregen</span>' +
+                  '<span class="radio-indicator">' + (state.goalOutcome === 'no' ? '[X]' : '[ ]') + '</span>' +
+                '</div>' +
+                '<div class="choice-desc">Geen werkende oplevering tijdens de review.</div>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+
+          (showRetro
+            ? '<div class="callout callout-amber" id="retroBlock" style="margin-bottom:0;">' +
+                '<div class="callout-head">[VERPLICHTE OORZAAK-ANALYSE] Leren &amp; bijsturen voor komende sprint</div>' +
+                '<div class="question-block" style="margin-top:10px; margin-bottom:12px;">' +
+                  '<span class="question-label">Kies de belangrijkste oorzaak: *</span>' +
+                  '<div style="display:flex; flex-direction:column; gap:8px;">' +
+                    RETRO_CAUSES.map(function (cause) {
+                      var selected = state.retroCause === cause;
+                      return '<button type="button" class="choice-card ' + (selected ? 'selected-warn' : '') + '" style="padding:10px 12px;" data-set-cause="' + esc(cause) + '">' +
+                        '<div class="choice-title" style="font-size:0.84rem;">' +
+                          '<span>' + esc(cause) + '</span>' +
+                          '<span class="radio-indicator">' + (selected ? '[X]' : '[ ]') + '</span>' +
+                        '</div>' +
+                      '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<label class="question-label" for="inpRetroImprovement">Wat doen jullie komende sprint anders? (1 korte concrete zin) *</label>' +
+                  '<input type="text" id="inpRetroImprovement" value="' + esc(state.retroImprovement) + '" placeholder="Bijv. Dinsdag na een uur direct scope verkleinen met docent als de API-koppeling nog niet werkt.">' +
+                '</div>' +
+              '</div>'
+            : '')
+        );
+      }
+
+      function buildStepBewijs(meta, total) {
+        var isFullSick = state.attendance === 'absent_full';
+
+        var itemsHtml = state.evidenceItems.map(function (ev, idx) {
+          var check = validateGitHubEvidenceUrl(ev.url);
+          var pillClass = check.valid ? 'ok' : (check.empty && isFullSick ? 'muted' : 'alert');
+          var pillText = check.valid
+            ? '[GELDIGE GIT-LINK]'
+            : (check.empty && isFullSick ? '[OPTIONEEL BIJ VOLLEDIGE ZIEKTE]' : '[VOER GITHUB PR/COMMIT URL IN]');
+
+          return (
+            '<div class="item-box">' +
+              '<div class="item-box-header">' +
+                '<span class="status-pill" style="background:#111; color:#A6E22E;">BEWIJSSTUK 0' + (idx + 1) + '</span>' +
+                '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+                  '<span class="status-pill ' + pillClass + '" id="evBadge_' + idx + '">' + pillText + '</span>' +
+                  (state.evidenceItems.length > 1
+                    ? '<button type="button" class="btn btn-sm" data-remove-evidence="' + ev.id + '">Verwijder</button>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid-2" style="margin-bottom:10px;">' +
+                '<div>' +
+                  '<label class="question-label" for="evType_' + idx + '">Type bijdrage</label>' +
+                  '<select id="evType_' + idx + '" data-ev-type="' + idx + '">' +
+                    EVIDENCE_TYPES.map(function (tp) {
+                      return '<option value="' + esc(tp) + '" ' + (ev.type === tp ? 'selected' : '') + '>' + esc(tp) + '</option>';
+                    }).join('') +
+                  '</select>' +
+                '</div>' +
+                '<div>' +
+                  '<label class="question-label" for="evUrl_' + idx + '">Directe GitHub URL (PR, Commit, Issue of /blob/)</label>' +
+                  '<input type="url" id="evUrl_' + idx + '" data-ev-url="' + idx + '" value="' + esc(ev.url) + '" placeholder="https://github.com/org/repo/pull/14">' +
+                '</div>' +
+              '</div>' +
+
+              '<div>' +
+                '<label class="question-label" for="evImpact_' + idx + '">Wat werkt er nu dankzij jouw bijdrage? (1 concrete zin)</label>' +
+                '<input type="text" id="evImpact_' + idx + '" data-ev-impact="' + idx + '" value="' + esc(ev.impact) + '" placeholder="Bijv. Bezoekers kunnen nu concerten op genre filteren via het PDO endpoint zonder paginareload.">' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="step-eyebrow">' +
+            '<span class="step-tag">STAP ' + meta.num + ' VAN 0' + total + ' // INDIVIDUEEL GIT-BEWIJS (DOCS-AS-CODE)</span>' +
+            '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
+          '</div>' +
+          '<h2 class="step-heading">Jouw aantoonbare bijdrage in Git</h2>' +
+          '<p class="step-subtitle">Lever 1 tot maximaal 3 directe GitHub-links aan die jouw individuele werk van afgelopen week bewijzen.</p>' +
+
+          '<div class="callout callout-cobalt">' +
+            '<div class="callout-head">[DOCS-AS-CODE REGEL] Alle beroepsproducten staan in Git</div>' +
+            '<div style="font-size:0.88rem;">Niet alleen PHP/JS-code en SQL horen in Git: ook geëxporteerde Figma-schermen (<code>/docs/design/</code>), het ERD (<code>/docs/technisch-ontwerp.md</code>) en gebruikerstesten (<code>/docs/testrapport.md</code>) lever je in via een eigen commit of Pull Request.</div>' +
+          '</div>' +
+
+          (isFullSick
+            ? '<div class="callout callout-green">' +
+                '<div class="callout-head">[VOLLEDIGE ZIEKTE GESELECTEERD]</div>' +
+                '<div style="font-size:0.86rem;">Wanneer jouw Ziekte &amp; Overdrachtsprotocol in Stap 2 volledig is ingevuld, mag je deze stap leeg laten of optioneel een link plakken naar jouw overdrachts-issue of gepushte tussenbranch.</div>' +
+              '</div>'
+            : '') +
+
+          '<div>' + itemsHtml + '</div>' +
+
+          (state.evidenceItems.length < 3
+            ? '<button type="button" class="btn btn-sm" id="btnAddEvidence">+ Bewijsstuk toevoegen (max. 3)</button>'
+            : '')
+        );
+      }
+
+      function renderGoalQualityPills(gq) {
+        var vagueClass = gq.hitVague.length > 0 ? 'alert' : (gq.noVague ? 'ok' : 'muted');
+        var vagueText = gq.hitVague.length > 0
+          ? '[VERMIJD VAGE WOORDEN: ' + esc(gq.hitVague.join(', ').toUpperCase()) + ']'
+          : '[GEEN VAGE PROCESWOORDEN]';
+
+        var actorClass = gq.hasActor ? 'ok' : 'muted';
+        var resultClass = gq.hasTestable ? 'ok' : 'muted';
+
+        return (
+          '<span class="status-pill ' + vagueClass + '">' + vagueText + '</span>' +
+          '<span class="status-pill ' + actorClass + '">[GEBRUIKER BENOEMD]</span>' +
+          '<span class="status-pill ' + resultClass + '">[TESTBAAR RESULTAAT]</span>'
+        );
+      }
+
+      function buildStepSprintdoel(meta, total) {
+        var eCodes = extractRequirementCodes(state.scopeCodes);
+        var warnScope = eCodes.length > 2;
+        var gq = evaluateGoalQuality(state.teamSprintGoal);
+
+        var quickChips = QUICK_PLAN_CODES.map(function (code) {
+          var active = (state.scopeCodes || '').toUpperCase().indexOf(code) !== -1;
+          return '<button type="button" class="chip-btn ' + (active ? 'active' : '') + '" data-insert-code="' + code + '">' + code + '</button>';
+        }).join('');
+
+        return (
+          '<div class="step-eyebrow">' +
+            '<span class="step-tag">STAP ' + meta.num + ' VAN 0' + total + ' // NIEUW TEAM SPRINTDOEL</span>' +
+            '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
+          '</div>' +
+          '<h2 class="step-heading">Nieuw Team Sprintdoel (Komende Donderdag)</h2>' +
+          '<p class="step-subtitle">Bepaal met je team welke kleine, werkende vertical slice komende donderdag live te testen is.</p>' +
+
+          '<div class="question-block">' +
+            '<label class="question-label" for="inpScopeCodes">1. Welke eis(en) uit Hoofdstuk 2 (MoSCoW) en welk testscenario (Hoofdstuk 6) pakken jullie deze week? *</label>' +
+            '<input type="text" id="inpScopeCodes" value="' + esc(state.scopeCodes) + '" placeholder="Bijv. E1 + E2 / Test T1">' +
+            '<div class="field-hint">Klik om snel codes toe te voegen of te verwijderen:</div>' +
+            '<div class="chip-row">' + quickChips + '</div>' +
+          '</div>' +
+
+          '<div id="scopeWarnBanner" class="callout callout-amber" style="display:' + (warnScope ? 'block' : 'none') + ';">' +
+            '<div class="callout-head">[SCOPE-WAARSCHUWING: MEER DAN 2 EISEN VOOR 1 WEEK]</div>' +
+            '<div style="font-size:0.86rem;">Jullie noemen nu ' + eCodes.length + ' verschillende eisen (' + esc(eCodes.join(', ')) + '). Voor een sprint van 1 week (4 netto lesuren p.p.) is 1 tot maximaal 2 eisen realistisch.</div>' +
+          '</div>' +
+
+          '<div class="question-block" style="margin-bottom:0;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:7px;">' +
+              '<label class="question-label" for="inpTeamSprintGoal" style="margin:0;">2. Formuleer het gezamenlijke Sprintdoel voor komende donderdag *</label>' +
+              '<button type="button" class="btn btn-sm" id="btnInsertGoalStarter">Gebruik zinsstarter</button>' +
+            '</div>' +
+            '<textarea id="inpTeamSprintGoal" rows="3" placeholder="Aan het einde van deze sprint kan een [bezoeker/medewerker] op [telefoon/scherm] [welke zichtbare actie uitvoeren en testen].">' + esc(state.teamSprintGoal) + '</textarea>' +
+            '<div class="pills-bar" id="goalQualityBar">' +
+              renderGoalQualityPills(gq) +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderBudgetStatusMarkup() {
+        var totalHrs = calculateTotalHours();
+        var pct = Math.min(100, Math.round((totalHrs / 6.0) * 100));
+
+        var fillCls = '';
+        var pillCls = 'ok';
+        var pillTxt = '[HAALBAAR BINNEN LESUREN]';
+        var boxCls = 'callout-green';
+        var msg = 'Totaal: ' + totalHrs.toFixed(1) + ' uur van 4.0 netto lesuren. Dit past binnen de lessen van dinsdag en donderdag.';
+
+        if (totalHrs > 4.0 && totalHrs <= 5.5) {
+          fillCls = 'warn';
+          pillCls = 'warn';
+          pillTxt = '[LET OP: VRAAGT EIGEN TIJD BUITEN DE LES]';
+          boxCls = 'callout-amber';
+          msg = 'Totaal: ' + totalHrs.toFixed(1) + ' uur (+' + (totalHrs - 4.0).toFixed(1) + ' uur boven de 4 netto lesuren). Houd rekening met zelfstudietijd om dit voor donderdag af te ronden.';
+        } else if (totalHrs > 5.5) {
+          fillCls = 'alert';
+          pillCls = 'alert';
+          pillTxt = '[OVERBELASTING VOOR 1 WEEK - SPLITS OF SCHRAP]';
+          boxCls = 'callout-red';
+          msg = 'Totaal: ' + totalHrs.toFixed(1) + ' uur. Dit is te groot voor een 1-weekse sprint en leidt tot niet-werkende code op donderdag.';
+        }
+
+        return (
+          '<div class="callout ' + boxCls + '" id="budgetBox">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+              '<span class="callout-head" style="margin:0;">TIJDSBUDGET CHECK (4.0 NETTO LESUREN)</span>' +
+              '<span class="status-pill ' + pillCls + '">' + pillTxt + '</span>' +
+            '</div>' +
+            '<div class="budget-meter-track">' +
+              '<div class="budget-meter-fill ' + fillCls + '" style="width:' + pct + '%;"></div>' +
+            '</div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.88rem;">' +
+              '<span>' + esc(msg) + '</span>' +
+              (totalHrs > 5.5
+                ? '<button type="button" class="btn btn-sm" id="btnSplitLargestTask">[Splits grootste taak]</button>'
+                : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function buildStepTaken(meta, total) {
+        var tasksHtml = state.personalTasks.map(function (tk, idx) {
+          return (
+            '<div class="item-box">' +
+              '<div class="item-box-header">' +
+                '<span class="status-pill" style="background:#111; color:#A6E22E;">PERSOONLIJKE TAAK 0' + (idx + 1) + '</span>' +
+                (state.personalTasks.length > 1
+                  ? '<button type="button" class="btn btn-sm" data-remove-task="' + tk.id + '">Verwijder</button>'
+                  : '') +
+              '</div>' +
+              '<div class="grid-task">' +
+                '<div>' +
+                  '<label class="question-label" for="taskTitle_' + idx + '">Concrete bouwtaak / GitHub Issue titel *</label>' +
+                  '<input type="text" id="taskTitle_' + idx + '" data-task-title="' + idx + '" value="' + esc(tk.title) + '" placeholder="Bijv. PHP endpoint /api/concerts.php bouwen met PDO genre-filter">' +
+                '</div>' +
+                '<div>' +
+                  '<label class="question-label" for="taskHours_' + idx + '">Geschatte uren *</label>' +
+                  '<input type="number" id="taskHours_' + idx + '" data-task-hours="' + idx + '" min="0.5" max="8" step="0.5" value="' + esc(tk.hours) + '">' +
+                '</div>' +
+                '<div>' +
+                  '<label class="question-label" for="taskProof_' + idx + '">Verwacht Git-bewijs donderdag *</label>' +
+                  '<input type="text" id="taskProof_' + idx + '" data-task-proof="' + idx + '" value="' + esc(tk.expectedProof) + '" placeholder="Bijv. PR naar main met werkende JSON output">' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="step-eyebrow">' +
+            '<span class="step-tag">STAP ' + meta.num + ' VAN 0' + total + ' // PERSOONLIJKE BOUWTAAK</span>' +
+            '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
+          '</div>' +
+          '<h2 class="step-heading">Jouw persoonlijke bouwtaak voor komende week</h2>' +
+          '<p class="step-subtitle">Dinsdag (2u) + Donderdag (3u minus 1u review &amp; planning) = <strong>4.0 netto lesuren</strong> bouwtijd. Zelfstudie mag optioneel, maar je planning moet haalbaar blijven.</p>' +
+
+          '<div>' + tasksHtml + '</div>' +
+
+          (state.personalTasks.length < 3
+            ? '<div style="margin-bottom:18px;"><button type="button" class="btn btn-sm" id="btnAddPersonalTask">+ Micro-taak toevoegen (max. 3)</button></div>'
+            : '') +
+
+          '<div id="budgetMeterContainer">' +
+            renderBudgetStatusMarkup() +
+          '</div>' +
+
+          '<div class="question-block" style="margin-bottom:0;">' +
+            '<label class="question-label" for="inpScopeAlarm">Optioneel Scope-Alarm / Hulpvraag voor dinsdag</label>' +
+            '<input type="text" id="inpScopeAlarm" value="' + esc(state.scopeAlarmNote) + '" placeholder="Loop je ergens vast of heb je dinsdag hulp/afstemming nodig van de docent of opdrachtgever?">' +
+          '</div>'
+        );
+      }
+
+      function formatAttendanceLabel(code) {
+        if (code === 'absent_partial') return 'Deels afwezig / ziek geweest';
+        if (code === 'absent_full') return 'Volledige sprint ziek / afwezig geweest';
+        return 'Aanwezig geweest';
+      }
+
+      function formatOutcomeLabel(code) {
+        if (code === 'partial') return 'DEELS - Basis werkt, onderdeel doorgeschoven';
+        if (code === 'no') return 'NEE - Niet werkend gekregen';
+        return 'JA - Werkend te demonstreren op main';
+      }
+
+      function buildStepExport(meta, total) {
+        var missing = getMissingValidationItems();
+        var ready = missing.length === 0;
+        var totalHrs = calculateTotalHours();
+
+        var checklistHtml = ready
+          ? '<div class="callout callout-green">' +
+              '<div class="callout-head">[GEREED VOOR INLEVERING IN TEAMS &amp; GITHUB]</div>' +
+              '<div style="font-size:0.9rem;">Alle verplichte velden en kwaliteitschecks zijn in orde. Klik op <strong>Genereer Sprint-PDF voor Teams</strong> om je 1-pagina A4 PDF op te slaan.</div>' +
+            '</div>'
+          : '<div class="callout callout-red">' +
+              '<div class="callout-head">[NOG ' + missing.length + ' ONDERDE(E)L(EN) AANVULLEN VOOR EXPORT]</div>' +
+              '<div style="font-size:0.86rem;">Klik op een punt hieronder om direct naar het veld te gaan:</div>' +
+              '<ul class="missing-list">' +
+                missing.map(function (m) {
+                  return '<li><button type="button" class="missing-jump-btn" data-jump-step="' + m.stepId + '" data-jump-field="' + m.fieldId + '">' +
+                    '<span>' + esc(m.text) + '</span>' +
+                    '<span style="font-family:var(--font-head); font-size:0.74rem; text-transform:uppercase;">[OPEN STAP -&gt;]</span>' +
+                  '</button></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>';
+
+        var weeklyPreviewHtml = '';
+        if (state.mode === 'weekly') {
+          var validLinks = state.evidenceItems.filter(function (e) { return e.url.trim() || e.impact.trim(); });
+
+          weeklyPreviewHtml =
+            '<div class="summary-section">' +
+              '<div class="summary-header">' +
+                '<h3 class="summary-title">Aanwezigheid &amp; Sprint Review</h3>' +
+                '<button type="button" class="btn btn-sm" data-edit-step="review">[Wijzig]</button>' +
+              '</div>' +
+              '<div class="summary-body">' +
+                '<dl class="summary-dl">' +
+                  '<dt>Aanwezigheid</dt><dd>' + esc(formatAttendanceLabel(state.attendance)) + '</dd>' +
+                  '<dt>Vorige Sprintdoel</dt><dd><strong>' + esc(formatOutcomeLabel(state.goalOutcome)) + '</strong></dd>' +
+                  ((state.goalOutcome === 'partial' || state.goalOutcome === 'no')
+                    ? '<dt>Oorzaak-analyse</dt><dd>' + esc(state.retroCause || '-') + '</dd>' +
+                      '<dt>Actie komende sprint</dt><dd>' + esc(state.retroImprovement || '-') + '</dd>'
+                    : '') +
+                  ((state.attendance === 'absent_partial' || state.attendance === 'absent_full')
+                    ? '<dt>Melding afwezigheid</dt><dd>' + esc(state.absenceNotified || '-') + '</dd>' +
+                      '<dt>Overdracht taak</dt><dd>' + esc(state.absenceHandover || '-') + '</dd>'
+                    : '') +
+                '</dl>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="summary-section">' +
+              '<div class="summary-header">' +
+                '<h3 class="summary-title">Individueel Git-Bewijs (Docs-as-Code)</h3>' +
+                '<button type="button" class="btn btn-sm" data-edit-step="bewijs">[Wijzig]</button>' +
+              '</div>' +
+              '<div class="summary-body">' +
+                (validLinks.length > 0
+                  ? '<table class="preview-table">' +
+                      '<thead><tr><th>Type bijdrage</th><th>GitHub URL</th><th>Wat werkt er nu?</th></tr></thead>' +
+                      '<tbody>' +
+                        validLinks.map(function (ev) {
+                          var cleanUrl = ev.url.trim();
+                          return '<tr>' +
+                            '<td><strong>' + esc(ev.type) + '</strong></td>' +
+                            '<td>' + (cleanUrl ? '<a href="' + esc(cleanUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanUrl) + '</a>' : '-') + '</td>' +
+                            '<td>' + esc(ev.impact || '-') + '</td>' +
+                          '</tr>';
+                        }).join('') +
+                      '</tbody>' +
+                    '</table>'
+                  : '<div style="color:var(--muted);">Geen losse Git-links opgegeven (verantwoord via Ziekte &amp; Overdrachtsprotocol).</div>') +
+              '</div>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="step-eyebrow">' +
+            '<span class="step-tag">STAP ' + meta.num + ' VAN 0' + total + ' // CONTROLE &amp; EXPORT</span>' +
+            '<span class="time-estimate">TEAMS PDF &amp; GITHUB ISSUE</span>' +
+          '</div>' +
+          '<h2 class="step-heading">Controleer &amp; genereer jouw bewijsstuk</h2>' +
+          '<p class="step-subtitle">Controleer alle gegevens hieronder. Gebruik <strong>[Wijzig]</strong> bij een onderdeel om direct een correctie te maken.</p>' +
+
+          checklistHtml +
+
+          '<div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px;">' +
+            '<button type="button" class="btn btn-primary" id="btnPrintTeamsPdf">' +
+              '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>' +
+              'Genereer Sprint-PDF voor Teams' +
+            '</button>' +
+            '<button type="button" class="btn btn-cobalt" id="btnCopyGithubMarkdown">' +
+              '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
+              'Kopieer als GitHub Issue (Markdown)' +
+            '</button>' +
+          '</div>' +
+
+          '<div class="summary-section">' +
+            '<div class="summary-header">' +
+              '<h3 class="summary-title">Student &amp; Projectgegevens</h3>' +
+              '<button type="button" class="btn btn-sm" data-edit-step="gegevens">[Wijzig]</button>' +
+            '</div>' +
+            '<div class="summary-body">' +
+              '<div class="summary-grid-meta">' +
+                '<div class="meta-cell"><span class="meta-cell-label">Voor- en achternaam</span><span class="meta-cell-val">' + esc(state.fullName || '-') + '</span></div>' +
+                '<div class="meta-cell"><span class="meta-cell-label">Studentnummer</span><span class="meta-cell-val">' + esc(state.studentNumber || '-') + '</span></div>' +
+                '<div class="meta-cell"><span class="meta-cell-label">Klas</span><span class="meta-cell-val">' + esc(state.studentClass || '-') + '</span></div>' +
+                '<div class="meta-cell"><span class="meta-cell-label">Project</span><span class="meta-cell-val">' + esc(state.projectName || '-') + '</span></div>' +
+                '<div class="meta-cell"><span class="meta-cell-label">Teamnaam</span><span class="meta-cell-val">' + esc(state.teamName || '-') + '</span></div>' +
+                '<div class="meta-cell"><span class="meta-cell-label">Sprint</span><span class="meta-cell-val">' + esc(state.sprintNumber || '-') + '</span></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          weeklyPreviewHtml +
+
+          '<div class="summary-section">' +
+            '<div class="summary-header">' +
+              '<h3 class="summary-title">Nieuw Team Sprintdoel (' + esc(state.sprintNumber) + ')</h3>' +
+              '<button type="button" class="btn btn-sm" data-edit-step="sprintdoel">[Wijzig]</button>' +
+            '</div>' +
+            '<div class="summary-body">' +
+              '<dl class="summary-dl">' +
+                '<dt>Eisen &amp; Testscenario</dt><dd><strong>' + esc(state.scopeCodes || '-') + '</strong></dd>' +
+                '<dt>Gezamenlijk Sprintdoel</dt><dd>' + esc(state.teamSprintGoal || '-') + '</dd>' +
+              '</dl>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="summary-section" style="margin-bottom:0;">' +
+            '<div class="summary-header">' +
+              '<h3 class="summary-title">Persoonlijke Bouwtaak (' + totalHrs.toFixed(1) + ' uur totaal)</h3>' +
+              '<button type="button" class="btn btn-sm" data-edit-step="taken">[Wijzig]</button>' +
+            '</div>' +
+            '<div class="summary-body">' +
+              '<table class="preview-table">' +
+                '<thead><tr><th>Concrete bouwtaak / Issue</th><th style="width:90px;">Uren</th><th>Verwacht Git-bewijs donderdag</th></tr></thead>' +
+                '<tbody>' +
+                  state.personalTasks.map(function (tk) {
+                    return '<tr>' +
+                      '<td><strong>' + esc(tk.title || '-') + '</strong></td>' +
+                      '<td>' + Number(tk.hours || 0).toFixed(1) + ' u</td>' +
+                      '<td>' + esc(tk.expectedProof || '-') + '</td>' +
+                    '</tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+              (state.scopeAlarmNote.trim()
+                ? '<div style="margin-top:10px; font-size:0.88rem;"><strong>Scope-Alarm / Hulpvraag dinsdag:</strong> ' + esc(state.scopeAlarmNote) + '</div>'
+                : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderPrintSheet() {
+        var now = new Date();
+        var dateStamp = now.toLocaleDateString('nl-NL') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        var totalHrs = calculateTotalHours();
+
+        var weeklyHtml = '';
+        if (state.mode === 'weekly') {
+          var filledEvidence = state.evidenceItems.filter(function (ev) {
+            return ev.url.trim() || ev.impact.trim();
+          });
+
+          weeklyHtml =
+            '<div class="print-section-head">1. Aanwezigheid &amp; Sprint Review</div>' +
+            '<table class="print-meta-table">' +
+              '<tr>' +
+                '<th style="width:20%;">Aanwezigheid</th><td style="width:30%;">' + esc(formatAttendanceLabel(state.attendance)) + '</td>' +
+                '<th style="width:20%;">Status Sprintdoel</th><td><strong>' + esc(formatOutcomeLabel(state.goalOutcome)) + '</strong></td>' +
+              '</tr>' +
+              ((state.goalOutcome === 'partial' || state.goalOutcome === 'no')
+                ? '<tr><th>Oorzaak-analyse</th><td colspan="3">' + esc(state.retroCause || '-') + '</td></tr>' +
+                  '<tr><th>Actie komende sprint</th><td colspan="3">' + esc(state.retroImprovement || '-') + '</td></tr>'
+                : '') +
+              ((state.attendance === 'absent_partial' || state.attendance === 'absent_full')
+                ? '<tr><th>Melding ziekte/afw.</th><td colspan="3">' + esc(state.absenceNotified || '-') + '</td></tr>' +
+                  '<tr><th>Overdracht taak</th><td colspan="3">' + esc(state.absenceHandover || '-') + '</td></tr>'
+                : '') +
+            '</table>' +
+
+            '<div class="print-section-head">2. Individueel Git-Bewijs (Docs-as-Code)</div>' +
+            (filledEvidence.length > 0
+              ? '<table class="print-table">' +
+                  '<thead><tr><th style="width:25%;">Type bijdrage</th><th style="width:42%;">Directe GitHub URL</th><th>Wat werkt er nu dankzij jouw bijdrage?</th></tr></thead>' +
+                  '<tbody>' +
+                    filledEvidence.map(function (ev) {
+                      var u = ev.url.trim();
+                      return '<tr>' +
+                        '<td><strong>' + esc(ev.type) + '</strong></td>' +
+                        '<td>' + (u ? '<a class="print-link" href="' + esc(u) + '">' + esc(u) + '</a>' : '-') + '</td>' +
+                        '<td>' + esc(ev.impact || '-') + '</td>' +
+                      '</tr>';
+                    }).join('') +
+                  '</tbody>' +
+                '</table>'
+              : '<div class="print-box">Volledige sprint ziek/afwezig geweest — verantwoord via bovenstaand Ziekte &amp; Overdrachtsprotocol.</div>');
+        }
+
+        var secNum = state.mode === 'weekly' ? 3 : 1;
+
+        document.getElementById('printDocument').innerHTML =
+          '<div class="print-header">' +
+            '<div>' +
+              '<div style="font-family:var(--font-head); font-size:8pt; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">GRAFISCH LYCEUM ROTTERDAM // CREATIVE SOFTWARE DEVELOPER (BEROEPS2)</div>' +
+              '<h1 class="print-title">INDIVIDUEEL SPRINT- &amp; BEWIJSDOCUMENT // ' + esc(state.sprintNumber.toUpperCase()) + '</h1>' +
+            '</div>' +
+            '<div style="text-align:right; font-family:var(--font-head); font-size:8pt; font-weight:700;">' +
+              '<div>' + (state.mode === 'kickoff' ? 'KICKOFF SPRINT 1' : 'WEKELIJKSE DONDERDAG-WISSEL') + '</div>' +
+              '<div style="font-weight:500; color:#4B5563;">' + esc(dateStamp) + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<table class="print-meta-table">' +
+            '<tr>' +
+              '<th style="width:17%;">Naam student</th><td style="width:33%;"><strong>' + esc(state.fullName) + '</strong></td>' +
+              '<th style="width:17%;">Studentnummer</th><td><strong>' + esc(state.studentNumber) + '</strong></td>' +
+            '</tr>' +
+            '<tr>' +
+              '<th>Klas</th><td>' + esc(state.studentClass) + '</td>' +
+              '<th>Sprint</th><td><strong>' + esc(state.sprintNumber) + '</strong></td>' +
+            '</tr>' +
+            '<tr>' +
+              '<th>Project</th><td>' + esc(state.projectName) + '</td>' +
+              '<th>Teamnaam</th><td>' + esc(state.teamName) + '</td>' +
+            '</tr>' +
+          '</table>' +
+
+          weeklyHtml +
+
+          '<div class="print-section-head">' + secNum + '. Nieuw Team Sprintdoel (Komende Donderdag)</div>' +
+          '<div class="print-box">' +
+            '<div style="font-size:8.5pt; margin-bottom:3px;"><strong>MoSCoW-eisen &amp; Testscenario:</strong> ' + esc(state.scopeCodes) + '</div>' +
+            '<div>' + esc(state.teamSprintGoal) + '</div>' +
+          '</div>' +
+
+          '<div class="print-section-head">' + (secNum + 1) + '. Persoonlijke Bouwtaak &amp; Urenbudget (' + totalHrs.toFixed(1) + ' uur op 4.0 netto lesuren)</div>' +
+          '<table class="print-table">' +
+            '<thead><tr><th style="width:45%;">Concrete bouwtaak / GitHub Issue titel</th><th style="width:12%;">Uren</th><th>Verwacht Git-bewijs volgende donderdag</th></tr></thead>' +
+            '<tbody>' +
+              state.personalTasks.map(function (tk) {
+                return '<tr>' +
+                  '<td><strong>' + esc(tk.title) + '</strong></td>' +
+                  '<td>' + Number(tk.hours || 0).toFixed(1) + ' u</td>' +
+                  '<td>' + esc(tk.expectedProof) + '</td>' +
+                '</tr>';
+              }).join('') +
+            '</tbody>' +
+          '</table>' +
+          (state.scopeAlarmNote.trim()
+            ? '<div class="print-box"><strong>Scope-Alarm / Hulpvraag dinsdag:</strong> ' + esc(state.scopeAlarmNote) + '</div>'
+            : '') +
+
+          '<div class="print-footer">' +
+            '<span>GLR BEROEPS2 // INDIVIDUELE SPRINT &amp; BEWIJS GENERATOR</span>' +
+            '<span>STUDENTNR: ' + esc(state.studentNumber) + ' // ' + esc(dateStamp) + '</span>' +
+          '</div>';
+      }
+
+      function buildPdfFilename() {
+        var sp = (state.sprintNumber || 'Sprint1').replace(/[^a-zA-Z0-9]/g, '');
+        var nr = (state.studentNumber || '000000').trim().replace(/[^a-zA-Z0-9]/g, '');
+        var nameParts = (state.fullName || 'Student').trim().split(/\s+/);
+        var lastName = nameParts.length > 1 ? nameParts.slice(1).join('') : nameParts[0];
+        var cleanLast = (lastName || 'Student').replace(/[^a-zA-Z0-9]/g, '');
+        var cleanProj = (state.projectName || 'Project').trim().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        return 'Beroeps2_' + sp + '_' + nr + '_' + cleanLast + '_' + cleanProj;
+      }
+
+      function buildGithubIssueMarkdown() {
+        var totalHrs = calculateTotalHours();
+        var lines = [
+          '## [' + state.sprintNumber + ' | ' + (state.scopeCodes.trim() || 'Scope') + '] Persoonlijke Sprinttaken - ' + (state.fullName.trim() || 'Student'),
+          '',
+          '- **Student:** ' + (state.fullName.trim() || '-') + ' (`' + (state.studentNumber.trim() || '-') + '` | Klas `' + (state.studentClass.trim() || '-') + '`)',
+          '- **Project & Team:** ' + (state.projectName.trim() || '-') + ' — ' + (state.teamName.trim() || '-'),
+          '- **Tijdsbudget:** ' + totalHrs.toFixed(1) + ' uur (op basis van 4.0 netto lesuren)',
+          '',
+          '### Gezamenlijk Sprintdoel (Komende Donderdag)',
+          '> ' + (state.teamSprintGoal.trim() || '-'),
+          '',
+          '### Persoonlijke Bouwtaken & Definition of Done'
+        ];
+
+        state.personalTasks.forEach(function (tk) {
+          lines.push('- [ ] **' + (tk.title.trim() || 'Taak') + '** (' + Number(tk.hours || 0).toFixed(1) + 'u) — _Bewijs donderdag:_ ' + (tk.expectedProof.trim() || '-'));
+        });
+
+        if (state.scopeAlarmNote.trim()) {
+          lines.push('');
+          lines.push('### Scope-Alarm / Hulpvraag Dinsdag');
+          lines.push('- ' + state.scopeAlarmNote.trim());
+        }
+
+        return lines.join('\n');
+      }
+
+      function renderAll() {
+        ensureValidCurrentStep();
+        renderHeaderAndStepper();
+        renderActiveStep();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('[data-header-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var newMode = btn.getAttribute('data-header-mode');
+            state.mode = newMode;
+            if (newMode === 'kickoff') {
+              state.sprintNumber = 'Sprint 1';
+            } else if (state.sprintNumber === 'Sprint 1') {
+              state.sprintNumber = 'Sprint 2';
+            }
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('exampleSelector').addEventListener('change', function (e) {
+          var key = e.target.value;
+          if (!key) return;
+          state = getPresetState(key);
+          saveState();
+          renderAll();
+          e.target.value = '';
+          showToast('[VOORBEELD POPPODIUM BAROEG GELADEN]');
+        });
+
+        var confirmBar = document.getElementById('resetConfirmBar');
+        document.getElementById('btnTriggerReset').addEventListener('click', function () {
+          confirmBar.classList.toggle('visible');
+        });
+        document.getElementById('btnCancelReset').addEventListener('click', function () {
+          confirmBar.classList.remove('visible');
+        });
+        document.getElementById('btnConfirmReset').addEventListener('click', function () {
+          state = getInitialState();
+          saveState();
+          confirmBar.classList.remove('visible');
+          renderAll();
+          showToast('[FORMULIER GEWIST]');
+        });
+
+        document.getElementById('btnQuickReturnExport').addEventListener('click', function () {
+          goToStep('export', null, false);
+        });
+
+        document.getElementById('stepperNav').addEventListener('click', function (e) {
+          var tab = e.target.closest('[data-step-jump]');
+          if (!tab) return;
+          goToStep(tab.getAttribute('data-step-jump'), null, false);
+        });
+
+        var container = document.getElementById('wizardStepContainer');
+
+        container.addEventListener('click', function (e) {
+          var navBtn = e.target.closest('[data-nav-step]');
+          if (navBtn) {
+            goToStep(navBtn.getAttribute('data-nav-step'), null, false);
+            return;
+          }
+
+          var editBtn = e.target.closest('[data-edit-step]');
+          if (editBtn) {
+            goToStep(editBtn.getAttribute('data-edit-step'), null, true);
+            return;
+          }
+
+          var jumpBtn = e.target.closest('[data-jump-step]');
+          if (jumpBtn) {
+            goToStep(jumpBtn.getAttribute('data-jump-step'), jumpBtn.getAttribute('data-jump-field'), true);
+            return;
+          }
+
+          var attCard = e.target.closest('[data-set-attendance]');
+          if (attCard) {
+            state.attendance = attCard.getAttribute('data-set-attendance');
+            saveState();
+            renderAll();
+            return;
+          }
+
+          var outCard = e.target.closest('[data-set-outcome]');
+          if (outCard) {
+            state.goalOutcome = outCard.getAttribute('data-set-outcome');
+            saveState();
+            renderAll();
+            return;
+          }
+
+          var causeCard = e.target.closest('[data-set-cause]');
+          if (causeCard) {
+            state.retroCause = causeCard.getAttribute('data-set-cause');
+            saveState();
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnAddEvidence')) {
+            if (state.evidenceItems.length < 3) {
+              state.evidenceItems.push({
+                id: 'ev_' + Date.now(),
+                type: EVIDENCE_TYPES[0],
+                url: '',
+                impact: ''
+              });
+              saveState();
+              renderAll();
+            }
+            return;
+          }
+
+          var remEv = e.target.closest('[data-remove-evidence]');
+          if (remEv) {
+            var evId = remEv.getAttribute('data-remove-evidence');
+            if (state.evidenceItems.length > 1) {
+              state.evidenceItems = state.evidenceItems.filter(function (x) { return x.id !== evId; });
+              saveState();
+              renderAll();
+            }
+            return;
+          }
+
+          var codeBtn = e.target.closest('[data-insert-code]');
+          if (codeBtn) {
+            var code = codeBtn.getAttribute('data-insert-code');
+            var current = state.scopeCodes.trim();
+            var regex = new RegExp('\\b' + code + '\\b', 'i');
+            if (regex.test(current)) {
+              state.scopeCodes = current
+                .replace(regex, '')
+                .replace(/\s*[+/,-]\s*[+/,-]\s*/g, ' + ')
+                .replace(/^[+\s/,-]+|[+\s/,-]+$/g, '');
+            } else {
+              if (!current) {
+                state.scopeCodes = code.charAt(0) === 'T' ? 'Test ' + code : code;
+              } else if (code.charAt(0) === 'T') {
+                state.scopeCodes = current + ' / Test ' + code;
+              } else {
+                state.scopeCodes = current + ' + ' + code;
+              }
+            }
+            saveState();
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnInsertGoalStarter')) {
+            if (!state.teamSprintGoal.trim()) {
+              state.teamSprintGoal = 'Aan het einde van deze sprint kan een bezoeker op zijn telefoon ';
+            }
+            saveState();
+            renderAll();
+            var gField = document.getElementById('inpTeamSprintGoal');
+            if (gField) {
+              gField.focus();
+              gField.setSelectionRange(gField.value.length, gField.value.length);
+            }
+            return;
+          }
+
+          if (e.target.closest('#btnAddPersonalTask')) {
+            if (state.personalTasks.length < 3) {
+              state.personalTasks.push({
+                id: 'tk_' + Date.now(),
+                title: '',
+                hours: 1.5,
+                expectedProof: ''
+              });
+              saveState();
+              renderAll();
+            }
+            return;
+          }
+
+          var remTask = e.target.closest('[data-remove-task]');
+          if (remTask) {
+            var tId = remTask.getAttribute('data-remove-task');
+            if (state.personalTasks.length > 1) {
+              state.personalTasks = state.personalTasks.filter(function (t) { return t.id !== tId; });
+              saveState();
+              renderAll();
+            }
+            return;
+          }
+
+          if (e.target.closest('#btnSplitLargestTask')) {
+            var maxIdx = 0;
+            state.personalTasks.forEach(function (tk, i) {
+              if (parseFloat(tk.hours) > parseFloat(state.personalTasks[maxIdx].hours)) {
+                maxIdx = i;
+              }
+            });
+            var targetTask = state.personalTasks[maxIdx];
+            var halved = Math.max(1.0, Math.round((parseFloat(targetTask.hours) / 2) * 2) / 2);
+            targetTask.hours = Math.min(3.5, halved);
+            if (targetTask.title.trim() && targetTask.title.indexOf('(Deel 1:') === -1) {
+              targetTask.title = targetTask.title.trim() + ' (Deel 1: Kernwerkend opleveren; Deel 2 naar volgende sprint)';
+            }
+            saveState();
+            renderAll();
+            showToast('[GROOTSTE TAAK GESPLITST BINNEN URENBUDGET]');
+            return;
+          }
+
+          if (e.target.closest('#btnPrintTeamsPdf')) {
+            var missing = getMissingValidationItems();
+            if (missing.length > 0) {
+              showToast('[VUL EERST DE ' + missing.length + ' OPENSTAANDE PUNTEN AAN]');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              return;
+            }
+            renderPrintSheet();
+            var originalTitle = document.title;
+            document.title = buildPdfFilename();
+            window.print();
+            setTimeout(function () {
+              document.title = originalTitle;
+            }, 1200);
+            return;
+          }
+
+          if (e.target.closest('#btnCopyGithubMarkdown')) {
+            copyToClipboard(buildGithubIssueMarkdown(), '[GITHUB ISSUE MARKDOWN GEKOPIEERD]');
+          }
+        });
+
+        container.addEventListener('input', function (e) {
+          var id = e.target.id;
+
+          if (id === 'inpFullName') state.fullName = e.target.value;
+          else if (id === 'inpStudentNumber') state.studentNumber = e.target.value;
+          else if (id === 'inpStudentClass') state.studentClass = e.target.value;
+          else if (id === 'inpProjectName') state.projectName = e.target.value;
+          else if (id === 'inpTeamName') state.teamName = e.target.value;
+          else if (id === 'selTeamName') {
+            var tInp = document.getElementById('inpTeamName');
+            if (e.target.value === '__custom__') {
+              state.teamCustom = true;
+              state.teamName = tInp.value;
+              tInp.style.display = '';
+              tInp.focus();
+            } else {
+              state.teamCustom = false;
+              state.teamName = e.target.value;
+              tInp.style.display = 'none';
+            }
+          }
+          else if (id === 'inpRetroImprovement') state.retroImprovement = e.target.value;
+          else if (id === 'inpAbsenceNotified') state.absenceNotified = e.target.value;
+          else if (id === 'inpAbsenceHandover') state.absenceHandover = e.target.value;
+          else if (id === 'inpScopeCodes') {
+            state.scopeCodes = e.target.value;
+            var warnEl = document.getElementById('scopeWarnBanner');
+            if (warnEl) {
+              var codes = extractRequirementCodes(state.scopeCodes);
+              warnEl.style.display = codes.length > 2 ? 'block' : 'none';
+            }
+          } else if (id === 'inpTeamSprintGoal') {
+            state.teamSprintGoal = e.target.value;
+            var bar = document.getElementById('goalQualityBar');
+            if (bar) {
+              bar.innerHTML = renderGoalQualityPills(evaluateGoalQuality(state.teamSprintGoal));
+            }
+          } else if (id === 'inpScopeAlarm') {
+            state.scopeAlarmNote = e.target.value;
+          }
+
+          var evUrlIdx = e.target.getAttribute('data-ev-url');
+          if (evUrlIdx !== null) {
+            var uIdx = Number(evUrlIdx);
+            if (state.evidenceItems[uIdx]) {
+              state.evidenceItems[uIdx].url = e.target.value;
+              var badge = document.getElementById('evBadge_' + uIdx);
+              if (badge) {
+                var v = validateGitHubEvidenceUrl(e.target.value);
+                var isSick = state.attendance === 'absent_full';
+                badge.className = 'status-pill ' + (v.valid ? 'ok' : (v.empty && isSick ? 'muted' : 'alert'));
+                badge.textContent = v.valid
+                  ? '[GELDIGE GIT-LINK]'
+                  : (v.empty && isSick ? '[OPTIONEEL BIJ VOLLEDIGE ZIEKTE]' : '[VOER GITHUB PR/COMMIT URL IN]');
+              }
+            }
+          }
+
+          var evImpactIdx = e.target.getAttribute('data-ev-impact');
+          if (evImpactIdx !== null) {
+            var iIdx = Number(evImpactIdx);
+            if (state.evidenceItems[iIdx]) {
+              state.evidenceItems[iIdx].impact = e.target.value;
+            }
+          }
+
+          var taskTitleIdx = e.target.getAttribute('data-task-title');
+          if (taskTitleIdx !== null) {
+            var ttIdx = Number(taskTitleIdx);
+            if (state.personalTasks[ttIdx]) {
+              state.personalTasks[ttIdx].title = e.target.value;
+            }
+          }
+
+          var taskHoursIdx = e.target.getAttribute('data-task-hours');
+          if (taskHoursIdx !== null) {
+            var thIdx = Number(taskHoursIdx);
+            if (state.personalTasks[thIdx]) {
+              state.personalTasks[thIdx].hours = e.target.value;
+              var meterWrap = document.getElementById('budgetMeterContainer');
+              if (meterWrap) {
+                meterWrap.innerHTML = renderBudgetStatusMarkup();
+              }
+            }
+          }
+
+          var taskProofIdx = e.target.getAttribute('data-task-proof');
+          if (taskProofIdx !== null) {
+            var tpIdx = Number(taskProofIdx);
+            if (state.personalTasks[tpIdx]) {
+              state.personalTasks[tpIdx].expectedProof = e.target.value;
+            }
+          }
+
+          saveState();
+          renderHeaderAndStepper();
+        });
+
+        container.addEventListener('change', function (e) {
+          if (e.target.id === 'selSprintNumber') {
+            state.sprintNumber = e.target.value;
+            saveState();
+            renderHeaderAndStepper();
+            return;
+          }
+
+          var evTypeIdx = e.target.getAttribute('data-ev-type');
+          if (evTypeIdx !== null) {
+            var idx = Number(evTypeIdx);
+            if (state.evidenceItems[idx]) {
+              state.evidenceItems[idx].type = e.target.value;
+              saveState();
+            }
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>

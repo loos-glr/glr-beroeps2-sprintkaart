@@ -2,8 +2,6 @@
 
 Interactieve webtool voor projectteams van **Grafisch Lyceum Rotterdam — Creative Software Developer (Beroeps2)**. Teams plannen hiermee hun sprint, koppelen elke taak aan een eigen GitHub Issue of Pull Request en genereren een A4-bewijsstuk (PDF) plus een `.json`-sprintbestand voor de volgende planningssessie.
 
-**Live versie:** https://melvinloos.github.io/glr-beroeps2-sprintkaart/
-
 ## Werkwijze voor projectteams (Donderdag-Wissel & Kickoff)
 
 1. **Openen** – Open de live versie via de link in Microsoft Teams Assignments.

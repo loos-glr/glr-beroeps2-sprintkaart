@@ -1,0 +1,17 @@
+# OS- en editorbestanden
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Tooling en build-output
+node_modules/
+_site/
+.tokenade/
+
+# AVG / Privacy bescherming: nooit ingevulde sprintdata of PDF's committen
+sprint-*.json
+Beroeps2_*.json
+*.pdf

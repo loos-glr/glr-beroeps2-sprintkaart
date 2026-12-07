@@ -1,0 +1,72 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Quality & AVG Gate
+        run: |
+          set -euo pipefail
+          echo "AVG-check: zoeken naar sprintdata en PDF's..."
+          found=$(find . -path ./.git -prune -o -type f \( -name 'sprint-*.json' -o -name 'Beroeps2_*.json' -o -iname '*.pdf' \) -print)
+          if [ -n "$found" ]; then
+            echo "::error::Verboden bestanden (mogelijke studentgegevens) in de repository:"
+            echo "$found"
+            exit 1
+          fi
+          echo "JS-check: inline <script> uit index.html valideren..."
+          node - "$RUNNER_TEMP" <<'JS'
+          const fs = require('fs');
+          const path = require('path');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+            .filter(m => !/\bsrc\s*=/i.test(m[1]));
+          if (blocks.length === 0) { console.error('Geen inline <script> gevonden in index.html'); process.exit(1); }
+          blocks.forEach((m, i) => fs.writeFileSync(path.join(process.argv[2], `inline-${i}.js`), m[2]));
+          console.log(`${blocks.length} inline script(s) geextraheerd`);
+          JS
+          for f in "$RUNNER_TEMP"/inline-*.js; do node --check "$f"; done
+          echo "Gate geslaagd."
+
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

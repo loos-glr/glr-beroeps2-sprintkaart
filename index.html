@@ -1073,6 +1073,251 @@
       display: none;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* ---------- Begrippen: aanklikbare termen + uitlegpaneel ---------- */
+    .term-link {
+      display: inline;
+      font: inherit;
+      color: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: help;
+      text-decoration: underline dotted var(--cobalt);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .term-link:hover,
+    .term-link:focus-visible,
+    .term-link[aria-expanded="true"] {
+      background-color: var(--glr-lime);
+      color: var(--pure-black);
+      outline: none;
+    }
+
+    .term-link:focus-visible {
+      box-shadow: 0 0 0 2px var(--cobalt);
+    }
+
+    .term-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      vertical-align: 1px;
+      background-color: var(--cobalt);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 0.62rem;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .term-panel {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 380px;
+      max-width: 100vw;
+      background-color: var(--white);
+      border-left: var(--border-heavy);
+      box-shadow: -4px 0 0 0 #111111;
+      overflow-y: auto;
+      z-index: 40;
+      padding: 18px 20px 28px;
+    }
+
+    .term-panel[hidden] {
+      display: none;
+    }
+
+    .term-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .term-panel-title {
+      font-size: 1.3rem;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: var(--border-crisp);
+      outline: none;
+    }
+
+    .term-block {
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .term-block p {
+      margin: 0;
+    }
+
+    .term-block-head {
+      display: block;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .term-short {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .term-example {
+      background-color: var(--cobalt-bg);
+      border-left: 5px solid var(--cobalt);
+      padding: 10px 12px;
+    }
+
+    .term-contrast {
+      display: grid;
+      gap: 6px;
+    }
+
+    .term-not,
+    .term-yes {
+      padding: 8px 12px;
+      border: var(--border-crisp);
+    }
+
+    .term-not {
+      background-color: var(--alert-red-bg);
+      border-left: 5px solid var(--alert-red);
+    }
+
+    .term-yes {
+      background-color: var(--ok-green-bg);
+      border-left: 5px solid var(--glr-green);
+    }
+
+    .term-not strong,
+    .term-yes strong {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+    }
+
+    .term-do {
+      background-color: var(--warn-amber-bg);
+      border-left: 5px solid var(--warn-amber);
+      padding: 10px 12px;
+    }
+
+    .term-related {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .term-related .term-link {
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--border-crisp);
+      padding: 4px 8px;
+      text-decoration: none;
+    }
+
+    .slice-diagram {
+      display: grid;
+      grid-template-columns: 62px repeat(3, 1fr);
+      gap: 3px;
+      font-family: var(--font-head);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .slice-diagram span {
+      border: 1px solid #9CA3AF;
+      padding: 2px 4px;
+      min-height: 20px;
+      text-align: center;
+      background-color: var(--surface);
+    }
+
+    .slice-diagram .sd-head {
+      border: none;
+      background: none;
+      color: var(--muted);
+    }
+
+    .slice-diagram .sd-layer {
+      border: none;
+      background: none;
+      text-align: left;
+    }
+
+    .slice-diagram .sd-on {
+      background-color: var(--glr-lime);
+      border-color: var(--pure-black);
+    }
+
+    .slice-diagram .sd-bad {
+      background-color: var(--alert-red-bg);
+      border-color: var(--alert-red);
+    }
+
+    .slice-legend {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 1000px) {
+      body.term-open .wizard-main {
+        margin-left: auto;
+        margin-right: 400px;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .term-panel {
+        top: auto !important;
+        left: 0;
+        width: auto;
+        max-height: 62vh;
+        border-left: none;
+        border-top: 3px solid var(--pure-black);
+        box-shadow: 0 -4px 0 0 var(--glr-green);
+      }
+      body.term-open .wizard-main {
+        margin-bottom: 64vh;
+      }
+    }
+
     @media (max-width: 840px) {
       .scanbar-grid,
       .summary-grid-meta {
@@ -1125,6 +1370,7 @@
       .quick-return-banner,
       .stepper-shell,
       .wizard-main,
+      .term-panel,
       .toast {
         display: none !important;
       }
@@ -1405,6 +1651,15 @@
     <div class="wizard-card" id="wizardStepContainer"></div>
   </main>
 
+  <aside id="termPanel" class="term-panel" role="dialog" aria-modal="false" aria-labelledby="termPanelTitle" hidden>
+    <div class="term-panel-head">
+      <span class="tactical-badge">BEGRIP // UITLEG</span>
+      <button type="button" class="btn btn-sm" id="btnCloseTerm" aria-label="Sluit uitleg">Sluit &#10005;</button>
+    </div>
+    <h2 class="term-panel-title" id="termPanelTitle" tabindex="-1"></h2>
+    <div id="termPanelBody"></div>
+  </aside>
+
   <section id="printDocument" aria-hidden="true"></section>
 
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
@@ -1492,6 +1747,400 @@
         { code: 'absent_notified', label: 'Afwezig vandaag - vooraf afgemeld bij team/docent' },
         { code: 'absent_unexcused', label: 'Afwezig vandaag - ZONDER bericht' }
       ];
+
+      // ---------- Begrippen: korte uitleg + voorbeeld per begrip ----------
+      // Didactiek: 1 zin definitie (B1), concreet voorbeeld uit het eigen project,
+      // niet-voorbeeld vs. voorbeeld, en 1 directe actie voor deze stap.
+      // 'example' is een string of een object per projectnaam met '_default' (= Baroeg).
+      var GLOSSARY = {
+        'sprintdoel': {
+          label: 'Sprintdoel',
+          short: 'Eén zin die zegt wat een gebruiker aan het einde van de sprint écht kan doen met jullie product.',
+          example: {
+            _default: 'Aan het einde van deze sprint kan een bezoeker op zijn telefoon in de concertagenda op een concert tikken en de detailpagina met tijden en prijzen zien.',
+            'GLR Crowdfunding': 'Aan het einde van deze sprint kan een donateur op zijn telefoon een project openen en zien hoeveel geld er al is opgehaald.',
+            'GLR Modellenbureau': 'Aan het einde van deze sprint kan een klant op zijn telefoon de modellen filteren op stad en een profielpagina openen.',
+            'Music Magnet Magazine': 'Aan het einde van deze sprint kan een lezer op mobiel artikelen filteren op muziekgenre en een artikel openen.',
+            'Yume Ramen': 'Aan het einde van deze sprint kan een gast op zijn telefoon de menukaart bekijken en alleen de vegetarische gerechten tonen.'
+          },
+          notSo: '"We werken aan de database en beginnen met de homepage." Geen gebruiker, geen zichtbaar resultaat, niet te testen.',
+          butSo: 'Wie (gebruiker) + waar (telefoon/scherm) + welke actie die je donderdag kunt laten zien.',
+          doNow: 'Klik op "Gebruik zinsstarter" en vul de haakjes in. Lees de zin hardop: kan de docent dit donderdag in 1 minuut testen?',
+          related: ['vertical-slice', 'moscow-eis']
+        },
+        'vertical-slice': {
+          label: 'Vertical slice',
+          short: 'Een klein stukje van de app dat helemaal werkt: van opgeslagen data tot wat je op het scherm ziet.',
+          analogy: 'Denk aan een punt taart: je snijdt van boven naar beneden, door álle lagen heen.',
+          example: {
+            _default: 'Concert-detailpagina: tabel met tijden en prijzen (DATA) → PHP-endpoint dat één concert ophaalt (LOGICA) → mobiele detailpagina (UI) → korte test met 3 bezoekers in /docs/testrapport.md (DOCS).',
+            'GLR Crowdfunding': 'Voortgangsbalk per project: opgehaalde bedragen in MySQL of JSON (DATA) → functie die het percentage uitrekent (LOGICA) → balk op de projectpagina (UI) → korte test met 3 donateurs (DOCS).',
+            'GLR Modellenbureau': 'Filter op stad: stad-veld bij elk model (DATA) → filterfunctie (LOGICA) → filterknoppen boven het overzicht (UI) → test of klanten het filter snappen (DOCS).',
+            'Music Magnet Magazine': 'Genrefilter: genre bij elk artikel in het JSON-bestand (DATA) → JavaScript-filterfunctie (LOGICA) → genre-knoppen boven de feed (UI) → mobiele test met 3 lezers (DOCS).',
+            'Yume Ramen': 'Vega-filter op de menukaart: kenmerk "vegetarisch" per gerecht (DATA) → filterfunctie (LOGICA) → filterknop boven het menu (UI) → test met 3 gasten (DOCS).'
+          },
+          notSo: 'Deze week álle databasetabellen, volgende week álle schermen. Pas over drie weken kun je ergens op klikken.',
+          butSo: 'Deze week één functie, maar dan met data, logica én scherm. Donderdag kun je erop klikken.',
+          doNow: 'Kies samen één functie die je donderdag kunt aanklikken. Te groot? Haal er iets af (de kern-slice): liever 1 filter dat werkt dan 4 halve.',
+          visual: 'slice',
+          related: ['taaklaag', 'keten-dekking']
+        },
+        'moscow-eis': {
+          label: 'MoSCoW-eis',
+          short: 'Een eis uit Hoofdstuk 2 van jullie projectplan, met een code (E1, E2 …) en een prioriteit.',
+          list: [
+            'M = Must have: moet er zeker in',
+            'S = Should have: hoort er eigenlijk in',
+            'C = Could have: alleen als er tijd over is',
+            'W = Won\'t have: komt er nu niet in'
+          ],
+          example: {
+            _default: 'Stel: E2 in jullie plan is "Must – een bezoeker kan per concert de tijden en prijzen zien". Dan vul je E2 in en wordt dat jullie sprintdoel.',
+            'GLR Crowdfunding': 'Stel: E2 in jullie plan is "Must – een donateur ziet per project hoeveel er is opgehaald". Dan vul je E2 in en wordt dat jullie sprintdoel.',
+            'GLR Modellenbureau': 'Stel: E2 in jullie plan is "Must – een klant kan modellen filteren op stad". Dan vul je E2 in en wordt dat jullie sprintdoel.',
+            'Music Magnet Magazine': 'Stel: E2 in jullie plan is "Must – een lezer kan artikelen filteren op genre". Dan vul je E2 in en wordt dat jullie sprintdoel.',
+            'Yume Ramen': 'Stel: E2 in jullie plan is "Must – een gast kan de menukaart op mobiel bekijken". Dan vul je E2 in en wordt dat jullie sprintdoel.'
+          },
+          notSo: 'Vier eisen tegelijk kiezen, of beginnen met een leuke Could have.',
+          butSo: '1 of 2 Must haves die samen in één week passen.',
+          doNow: 'Open Hoofdstuk 2 van jullie projectplan. Kies 1–2 Must-eisen en klik hun E-code aan in de knoppen onder het veld.',
+          related: ['scope', 'testscenario']
+        },
+        'testscenario': {
+          label: 'Testscenario',
+          short: 'Een vast stappenplan uit Hoofdstuk 6 van jullie projectplan om te controleren of een eis echt werkt. Het heeft een T-code (T1, T2 …).',
+          example: {
+            _default: 'T1: Open de site op een telefoon → tik op een concert → controleer dat tijd en prijs zichtbaar zijn. Klopt het? Dan is de test geslaagd.',
+            'GLR Crowdfunding': 'T1: Open een project op je telefoon → controleer dat de voortgangsbalk hetzelfde percentage toont als in de database. Klopt het? Dan is de test geslaagd.',
+            'GLR Modellenbureau': 'T1: Kies "Rotterdam" in het filter → controleer dat alleen modellen uit Rotterdam zichtbaar zijn. Klopt het? Dan is de test geslaagd.',
+            'Music Magnet Magazine': 'T1: Tik op het genre "Hiphop" → alleen hiphop-artikelen zijn zichtbaar; zonder resultaten verschijnt een nette melding. Klopt het? Dan is de test geslaagd.',
+            'Yume Ramen': 'T1: Tik op "Vegetarisch" → controleer dat alleen vegetarische gerechten zichtbaar zijn. Klopt het? Dan is de test geslaagd.'
+          },
+          notSo: '"We kijken even of het werkt." Niemand weet wanneer het goed is.',
+          butSo: 'Vaste stappen met een duidelijke uitkomst. Iedereen die de test doet, ziet hetzelfde resultaat.',
+          doNow: 'Zoek in Hoofdstuk 6 de test die bij jullie gekozen eis hoort en zet de T-code erachter, bijv. "E2 / Test T1".',
+          related: ['moscow-eis', 'sprintdoel']
+        },
+        'scope': {
+          label: 'Scope',
+          short: 'Alles wat jullie deze sprint afspreken te bouwen, en dus ook wat níet.',
+          analogy: 'Scope is het hek om je werk: wat erbinnen staat maak je af, wat erbuiten staat moet wachten.',
+          example: 'Scope deze sprint: alleen de concert-detailpagina (E2) met test T1. Níet in scope: inloggen, nieuwsbrief, animaties.',
+          notSo: 'Vier eisen kiezen "omdat het misschien lukt". Donderdag is alles half af.',
+          butSo: '1 of 2 eisen kiezen die zeker passen. Tijd over? Dan pak je er later iets bij.',
+          doNow: 'Zie je de oranje scope-waarschuwing? Schrap eisen tot je er 1 of 2 overhoudt.',
+          related: ['moscow-eis', 'scope-alarm']
+        },
+        'netto-lesuren': {
+          label: 'Netto lesuren',
+          short: 'De bouwtijd die per persoon echt overblijft: 4,0 uur per week (dinsdag 2 uur + donderdag 2 uur).',
+          example: 'Je bent langer op school, maar je verliest tijd aan uitleg, opstarten en deze sprintwissel. Er blijft 4,0 uur over. Een taak van 3,5 uur past; een taak van 6 uur niet.',
+          notSo: '"Dat lukt wel in een middagje." Je plant 7 uur werk in.',
+          butSo: 'Schat in halve uren. Boven 4,0 uur wordt het zelfstudie; boven 5,5 uur moet je de taak splitsen.',
+          doNow: 'Vul per persoon de uren in. Wordt het label rood? Klik op "Halveer naar kern-slice" of maak de taak kleiner.',
+          related: ['scope', 'github-issue']
+        },
+        'taaklaag': {
+          label: 'Taaklaag',
+          short: 'Het deel van de app waar jouw taak in zit. Er zijn vier lagen:',
+          list: [
+            'DATA: wat er opgeslagen wordt (MySQL-tabel of JSON-bestand)',
+            'LOGICA: wat de app met die data doet (PHP-endpoint of JavaScript-functie)',
+            'UI: wat de gebruiker ziet (HTML/CSS, mobile-first = eerst voor de telefoon)',
+            'DOCS: ontwerp, ERD of testverslag in /docs/'
+          ],
+          example: 'Concert-detailpagina: concerts-tabel = DATA, /api/concert.php = LOGICA, de mobiele pagina = UI, testrapport.md = DOCS.',
+          notSo: 'Het hele team kiest UI, "want dat is het leukst". Er zit geen echte data achter de schermen.',
+          butSo: 'Verdeel de lagen zo dat jullie samen één functie van begin tot eind laten werken.',
+          doNow: 'Kies per teamlid de laag van zijn of haar taak. Kijk daarna onderaan naar de keten-dekking.',
+          visual: 'slice',
+          related: ['vertical-slice', 'keten-dekking']
+        },
+        'keten-dekking': {
+          label: 'Keten-dekking',
+          short: 'Hoeveel van de vier lagen (DATA, LOGICA, UI, DOCS) jullie team deze sprint samen afdekt.',
+          analogy: 'Een ketting werkt pas als de schakels aan elkaar zitten: data → logica → scherm.',
+          example: 'Kevin DATA, Samira LOGICA, Lisa UI, Noor DOCS = 4 van 4 lagen. De detailpagina werkt van database tot scherm en is getest.',
+          notSo: 'Iedereen in UI: mooie schermen, maar er zit geen echte data achter.',
+          butSo: 'Minstens 2 lagen die op elkaar aansluiten, zodat er een werkende vertical slice ontstaat.',
+          doNow: 'Is de balk oranje? Verschuif één taak naar een andere laag.',
+          visual: 'slice',
+          related: ['taaklaag', 'vertical-slice']
+        },
+        'docs-as-code': {
+          label: 'Docs-as-Code',
+          short: 'Ontwerpen, ERD (tekening van je databasetabellen) en testverslagen sla je op als bestanden in GitHub, net als je code.',
+          example: 'Noor test de detailpagina met 5 bezoekers en zet de uitkomst in /docs/testrapport.md. Lisa exporteert haar Figma-schermen naar /docs/design/. Allebei committen ze het.',
+          notSo: 'Het testverslag staat in een Word-bestand op je laptop of in een Teams-chat.',
+          butSo: 'Het verslag staat in /docs/ in de repo, met een commit op jouw naam. Dan telt het als bewijs.',
+          doNow: 'Noem in je taak meteen het bestand, bijv. "… vastleggen in /docs/testrapport.md".',
+          related: ['git-bewijs', 'taaklaag']
+        },
+        'github-issue': {
+          label: 'GitHub Issue',
+          short: 'Een takenkaartje in GitHub: één taak, één persoon, met een eigen nummer en link.',
+          example: 'Issue #15 "PHP detail-endpoint /api/concert.php bouwen" staat op naam van Samira. De link eindigt op /issues/15.',
+          notSo: 'Eén Issue "Website bouwen" voor het hele team, of een taak die alleen in een Teams-chat staat.',
+          butSo: 'Elk teamlid heeft een eigen Issue, met dezelfde titel als de bouwtaak hier.',
+          doNow: 'Ga in jullie repo naar Issues → New issue. Gebruik de titel van je bouwtaak, zet jezelf als Assignee en plak de link hier.',
+          related: ['assignee', 'git-bewijs']
+        },
+        'assignee': {
+          label: 'Assignee',
+          short: 'De persoon op wiens naam een GitHub Issue staat. Die persoon is verantwoordelijk voor de taak.',
+          example: 'Rechts in een Issue staat "Assignees". Klik op het tandwieltje en kies je eigen GitHub-naam, bijv. @lisavermeer.',
+          notSo: 'Een Issue zonder Assignee: niemand weet van wie de taak is.',
+          butSo: 'Elk Issue heeft precies één Assignee. Dan is er nooit discussie over wie wat zou doen.',
+          doNow: 'Controleer bij elk Issue of de juiste persoon erop staat, ook bij teamleden die vandaag afwezig zijn.',
+          related: ['github-issue']
+        },
+        'losgekoppelde-taak': {
+          label: 'Losgekoppelde taak',
+          short: 'Een taak die iemand kan doen zonder op anderen te wachten, en waar anderen ook niet op wachten.',
+          example: 'Zoë is vandaag ziek. Ze krijgt de taak "test T4 uitvoeren en vastleggen in /docs/testrapport.md". Is ze dinsdag nog ziek, dan kan de rest gewoon door.',
+          notSo: 'De afwezige krijgt het PHP-endpoint waar de UI-bouwer op wacht. Het team zit dinsdag vast.',
+          butSo: 'Geef een taak aan de rand van de keten: testen, DOCS of een losse pagina.',
+          doNow: 'Kies voor het afwezige teamlid zo\'n taak, maak het Issue op diens naam en deel de link in MS Teams.',
+          related: ['github-issue', 'taaklaag']
+        },
+        'scope-alarm': {
+          label: 'Scope-alarm',
+          short: 'Een vraag die jullie nu al opschrijven voor het geval je dinsdag dreigt vast te lopen.',
+          example: '"Dinsdag 11:00 bij de docent checken of onze JSON-opbouw goed genoeg is voor het genrefilter."',
+          notSo: 'Pas donderdag zeggen dat het niet lukte.',
+          butSo: 'Dinsdag al hulp vragen, of samen de scope kleiner maken.',
+          doNow: 'Optioneel. Zie je nu al een risico? Schrijf het op als concrete vraag met een tijdstip.',
+          related: ['scope']
+        },
+        'git-bewijs': {
+          label: 'Git-bewijs',
+          short: 'Een link naar werk in GitHub (commit, Pull Request of bestand) dat laat zien wat jíj hebt gemaakt.',
+          example: 'Kevin plakt de link naar Pull Request #9. Daarin staan zijn databasetabellen, met zijn naam bij elke commit.',
+          notSo: '"Ik heb meegeholpen", of een screenshot in Teams. Dat is niet te controleren.',
+          butSo: 'Een eigen link per persoon. Ook ontwerpen en testverslagen tellen mee, als ze in /docs/ staan.',
+          doNow: 'Commit en push elke les. Volgende donderdag plak je de link naar jouw Pull Request of commit.',
+          related: ['pull-request', 'docs-as-code']
+        },
+        'sprintbestand': {
+          label: 'Sprintbestand (.json)',
+          short: 'Een opslagbestand met alles wat jullie in deze Sprintkaart invullen.',
+          example: 'Bij Controle & Export download je het .json-bestand en lever je het in bij de Teams Assignment. Volgende week laad je het weer in en hoef je niets opnieuw te typen.',
+          notSo: 'Alles alleen in de browser laten staan. De school-iMacs wissen elke dag hun geheugen.',
+          butSo: 'Elke sessie het .json-bestand downloaden en inleveren.',
+          doNow: 'Nu niets. Bij de laatste stap: eerst .json downloaden, dan pas de PDF.',
+          related: ['docent-scan']
+        },
+        'docent-scan': {
+          label: 'Docent-scan',
+          short: 'Vier blokken bovenaan jullie PDF. Daarmee ziet de docent in 10 seconden hoe het team ervoor staat.',
+          list: [
+            '1. Teambezetting: heeft iedereen een eigen Issue?',
+            '2. Urenscope: plant niemand te veel uren?',
+            '3. Keten-dekking: welke lagen pakken jullie op?',
+            '4. Individueel bewijs: levert iedereen eigen Git-werk?'
+          ],
+          example: 'Groen = in orde · Oranje = let op · Rood = eerst oplossen.',
+          notSo: 'Rode blokken laten staan en hopen dat de docent het niet ziet.',
+          butSo: 'Oranje of rode blokken los je zelf op voordat je exporteert.',
+          doNow: 'Loop de vier blokken langs. Klik in de lijst eronder op een regel om meteen naar dat veld te gaan.',
+          related: ['keten-dekking', 'git-bewijs']
+        },
+        'sprint-review': {
+          label: 'Sprint Review',
+          short: 'Het moment aan het einde van de sprint waarop het team laat zien wat er écht werkt.',
+          example: 'Donderdag laat het team op een telefoon zien: concertagenda → tik op een concert → detailpagina met prijzen. Het werkt, dus het sprintdoel is gehaald.',
+          notSo: 'Vertellen wat je allemaal gedaan hebt, of code laten zien die alleen op je eigen laptop draait.',
+          butSo: 'Laten zien wat werkt op de main-branch. Werkt het half? Zeg dat eerlijk en leg uit waarom.',
+          doNow: 'Kies eerlijk JA, DEELS of NEE. Bij DEELS of NEE kies je de oorzaak en één concrete verbetering.',
+          related: ['main-branch', 'sprintdoel']
+        },
+        'main-branch': {
+          label: 'Main-branch',
+          short: 'De hoofdversie van jullie code in GitHub. Alleen wat daarin staat, telt als af.',
+          example: 'Lisa bouwt in de branch feature/detailpagina. Pas als haar Pull Request is samengevoegd (merged) met main, zit haar pagina in de echte versie.',
+          notSo: '"Het werkt bij mij", maar de code staat alleen in je eigen branch.',
+          butSo: 'Op tijd mergen, zodat donderdag alles samen op main werkt.',
+          doNow: 'Kijk in GitHub of jullie werk echt op main staat voordat je JA kiest.',
+          related: ['pull-request', 'sprint-review']
+        },
+        'pull-request': {
+          label: 'Pull Request',
+          short: 'Een verzoek in GitHub om jouw wijzigingen toe te voegen aan main. Een commit is één opgeslagen wijziging daarin.',
+          example: 'Samira opent Pull Request #11 "Genre-filter API". Een teamgenoot kijkt mee en voegt hem samen. De link die eindigt op /pull/11 is haar bewijs.',
+          notSo: 'De link naar de hele repo plakken. Daar zie je niet wat jij gedaan hebt.',
+          butSo: 'Een link naar je eigen PR (…/pull/nummer) of commit (…/commit/code).',
+          doNow: 'Ga in GitHub naar "Pull requests", open die van jou en kopieer de link uit de adresbalk.',
+          related: ['git-bewijs', 'main-branch']
+        },
+        'overdracht': {
+          label: 'Overdracht',
+          short: 'Wat je regelt als je ziek bent: je meldt je af én laat je werk zo achter dat het team verder kan.',
+          example: 'Timo meldt zich om 08:15 ziek in Teams, pusht zijn halve JSON-bestand naar een branch en schrijft in Issue #6 wat er nog moet gebeuren.',
+          notSo: 'Niets laten horen. Het team weet niet waar je code staat.',
+          butSo: 'Op tijd melden + werk pushen + in het Issue kort opschrijven wat af is en wat niet.',
+          doNow: 'Vul in wanneer en hoe er gemeld is, en hoe de taak is overgedragen.',
+          related: ['github-issue', 'losgekoppelde-taak']
+        }
+      };
+
+      // Kolommen voor het mini-schema (vertical slice) per project
+      var PROJECT_FEATURES = {
+        _default: ['Agenda', 'Detail', 'Admin'],
+        'GLR Crowdfunding': ['Projecten', 'Voortgang', 'Doneren'],
+        'GLR Modellenbureau': ['Overzicht', 'Filter', 'Profiel'],
+        'Music Magnet Magazine': ['Feed', 'Filter', 'Artikel'],
+        'Yume Ramen': ['Menu', 'Vega-filter', 'Reserveren']
+      };
+
+      var activeTermKey = null;
+      var lastTermTrigger = null;
+
+      function term(key, text) {
+        var entry = GLOSSARY[key];
+        if (!entry) return esc(text);
+        var expanded = activeTermKey === key ? 'true' : 'false';
+        return '<button type="button" class="term-link" data-term="' + key + '" aria-controls="termPanel" aria-expanded="' + expanded + '" title="Uitleg: ' + esc(entry.label) + '">' +
+          esc(text || entry.label) +
+          '<span class="term-icon" aria-hidden="true">?</span>' +
+        '</button>';
+      }
+
+      function getProjectValue(map) {
+        if (typeof map === 'string') return map;
+        return map[state.projectName] || map._default;
+      }
+
+      function hasProjectVariant(entry) {
+        return typeof entry.example === 'object' && !!entry.example[state.projectName];
+      }
+
+      function renderSliceDiagram(entry) {
+        var features = getProjectValue(PROJECT_FEATURES);
+        var layers = ['DATA', 'LOGICA', 'UI', 'DOCS'];
+
+        function grid(mode) {
+          var html = '<div class="slice-diagram" aria-hidden="true"><span class="sd-head"></span>' +
+            features.map(function (f) { return '<span class="sd-head">' + esc(f) + '</span>'; }).join('');
+          layers.forEach(function (ly, r) {
+            html += '<span class="sd-layer">' + ly + '</span>';
+            features.forEach(function (f, c) {
+              var cls = '';
+              if (mode === 'yes' && c === 1) cls = 'sd-on';
+              if (mode === 'no' && r === 0) cls = 'sd-bad';
+              html += '<span class="' + cls + '">' + (cls ? (mode === 'yes' ? '&#10003;' : '&#10007;') : '') + '</span>';
+            });
+          });
+          return html + '</div>';
+        }
+
+        return '<div class="term-block">' +
+          '<span class="term-block-head">Niet zo &rarr; wel zo</span>' +
+          '<div class="term-contrast">' +
+            '<div class="term-not"><strong>Niet zo: horizontaal, één laag</strong>' + grid('no') +
+              '<div class="slice-legend">' + esc(entry.notSo) + '</div></div>' +
+            '<div class="term-yes"><strong>Wel zo: verticaal, door alle lagen</strong>' + grid('yes') +
+              '<div class="slice-legend">' + esc(entry.butSo) + '</div></div>' +
+          '</div>' +
+          '<p class="sr-only">Schema: een vertical slice is één functie door de lagen DATA, LOGICA, UI en DOCS heen, in plaats van één laag voor alle functies.</p>' +
+        '</div>';
+      }
+
+      function renderTermPanel(key) {
+        var entry = GLOSSARY[key];
+        if (!entry) return;
+        var projectLabel = hasProjectVariant(entry) ? state.projectName : 'Poppodium Baroeg';
+
+        document.getElementById('termPanelTitle').textContent = entry.label;
+
+        var html =
+          '<div class="term-block">' +
+            '<span class="term-block-head">In 1 zin</span>' +
+            '<p class="term-short">' + esc(entry.short) + '</p>' +
+            (entry.list
+              ? '<ul style="margin:6px 0 0; padding-left:18px;">' + entry.list.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>'
+              : '') +
+            (entry.analogy ? '<p style="margin-top:6px; color:var(--muted);">' + esc(entry.analogy) + '</p>' : '') +
+          '</div>' +
+
+          '<div class="term-block term-example">' +
+            '<span class="term-block-head">Voorbeeld // ' + esc(projectLabel) + '</span>' +
+            '<p>' + esc(getProjectValue(entry.example)) + '</p>' +
+          '</div>' +
+
+          (entry.visual === 'slice'
+            ? renderSliceDiagram(entry)
+            : '<div class="term-block">' +
+                '<span class="term-block-head">Niet zo &rarr; wel zo</span>' +
+                '<div class="term-contrast">' +
+                  '<div class="term-not"><strong>&#10007; Niet zo</strong>' + esc(entry.notSo) + '</div>' +
+                  '<div class="term-yes"><strong>&#10003; Wel zo</strong>' + esc(entry.butSo) + '</div>' +
+                '</div>' +
+              '</div>') +
+
+          '<div class="term-block term-do">' +
+            '<span class="term-block-head">Doe dit nu</span>' +
+            '<p>' + esc(entry.doNow) + '</p>' +
+          '</div>' +
+
+          (entry.related && entry.related.length
+            ? '<div class="term-block">' +
+                '<span class="term-block-head">Zie ook</span>' +
+                '<div class="term-related">' +
+                  entry.related.slice(0, 2).map(function (rk) { return term(rk); }).join('') +
+                '</div>' +
+              '</div>'
+            : '');
+
+        document.getElementById('termPanelBody').innerHTML = html;
+        document.getElementById('termPanel').scrollTop = 0;
+      }
+
+      function positionTermPanel() {
+        var panel = document.getElementById('termPanel');
+        var topbar = document.querySelector('.topbar');
+        if (!panel || !topbar) return;
+        if (window.matchMedia('(max-width: 840px)').matches) {
+          panel.style.top = '';
+          return;
+        }
+        // Onder de sticky topbar én de stappenbalk (zolang die in beeld is), zodat beide zichtbaar blijven
+        var stepper = document.querySelector('.stepper-shell');
+        var bottom = Math.max(0, topbar.getBoundingClientRect().bottom, stepper ? stepper.getBoundingClientRect().bottom : 0);
+        panel.style.top = bottom + 'px';
+      }
+
+      function syncTermTriggers() {
+        document.querySelectorAll('.term-link[data-term]').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', btn.getAttribute('data-term') === activeTermKey ? 'true' : 'false');
+        });
+      }
+
+      function openTerm(key, trigger) {
+        if (!GLOSSARY[key]) return;
+        var panel = document.getElementById('termPanel');
+        // Trigger buiten het paneel onthouden, zodat focus na sluiten terugkeert naar het formulier
+        if (trigger && !panel.contains(trigger)) lastTermTrigger = key;
+        activeTermKey = key;
+        renderTermPanel(key);
+        panel.hidden = false;
+        document.body.classList.add('term-open');
+        positionTermPanel();
+        syncTermTriggers();
+        document.getElementById('termPanelTitle').focus({ preventScroll: true });
+      }
+
+      function closeTerm() {
+        var panel = document.getElementById('termPanel');
+        if (panel.hidden) return;
+        panel.hidden = true;
+        document.body.classList.remove('term-open');
+        var returnKey = lastTermTrigger || activeTermKey;
+        activeTermKey = null;
+        syncTermTriggers();
+        var target = returnKey ? document.querySelector('#wizardStepContainer [data-term="' + returnKey + '"]') : null;
+        if (target) target.focus({ preventScroll: true });
+        lastTermTrigger = null;
+      }
 
       // Statussen zonder Git-bewijs: meeliften en afwezig zonder melding/overdracht
       var NO_PROOF_STATUSES = ['no_proof', 'absent_no_handover'];
@@ -2493,11 +3142,11 @@
             '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
           '</div>' +
           '<h2 class="step-heading">Teamgegevens &amp; samenstelling</h2>' +
-          '<p class="step-subtitle">Jullie vullen deze Sprintkaart samen achter een scherm in: een gedeelde scope voor het team, met eigen taken en eigen Git-bewijs per persoon.</p>' +
+          '<p class="step-subtitle">Jullie vullen deze Sprintkaart samen achter een scherm in: een gedeelde ' + term('scope', 'scope') + ' voor het team, met eigen taken en eigen ' + term('git-bewijs', 'Git-bewijs') + ' per persoon.</p>' +
 
           '<div class="callout callout-cobalt">' +
             '<div class="callout-head">Download jullie .json bestand als backup</div>' +
-            '<div style="font-size:0.87rem;">De browsers op de school-iMacs wissen dagelijks hun geheugen. Download aan het einde (Stap Controle &amp; Export) daarom jullie <code>.json</code> sprintbestand en lever het in. Zo hebben jullie altijd een backup.</div>' +
+            '<div style="font-size:0.87rem;">De browsers op de school-iMacs wissen dagelijks hun geheugen. Download aan het einde (Stap Controle &amp; Export) daarom jullie ' + term('sprintbestand', '.json-sprintbestand') + ' en lever het in. Zo hebben jullie altijd een backup.</div>' +
           '</div>' +
 
           '<div class="grid-2 question-block">' +
@@ -2544,7 +3193,7 @@
             '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
           '</div>' +
           '<h2 class="step-heading">Terugblik op jullie gezamenlijke sprintdoel</h2>' +
-          '<p class="step-subtitle">Beoordeel eerlijk wat er nu daadwerkelijk samengevoegd en werkend op de <code>main</code>-branch draait.</p>' +
+          '<p class="step-subtitle">Dit is jullie ' + term('sprint-review', 'Sprint Review') + ': beoordeel eerlijk wat er nu daadwerkelijk samengevoegd en werkend op de ' + term('main-branch', 'main-branch') + ' draait.</p>' +
 
           '<div class="question-block" style="margin-bottom:' + (showRetro ? '20px' : '0') + ';">' +
             '<span class="question-label">1. Hebben jullie als team het vorige sprintdoel werkend op main gehaald? *</span>' +
@@ -2624,6 +3273,9 @@
 
       function buildStepBewijs(meta, total) {
         var dupEvMap = getDuplicateEvidenceUrls();
+        var firstHandoverIdx = state.members.findIndex(function (m) {
+          return m.deliveryStatus === 'absent_partial' || m.deliveryStatus === 'absent_full';
+        });
 
         var cardsHtml = state.members.map(function (m, idx) {
           var displayName = m.fullName.trim() || ('Teamlid 0' + (idx + 1));
@@ -2675,7 +3327,7 @@
 
               (showAbsenceFields
                 ? '<div class="callout callout-cobalt" style="margin-bottom:14px;">' +
-                    '<div class="callout-head">[ZIEKTE &amp; OVERDRACHTSPROTOCOL]</div>' +
+                    '<div class="callout-head">[ZIEKTE &amp; ' + (idx === firstHandoverIdx ? term('overdracht', 'OVERDRACHTSPROTOCOL') : 'OVERDRACHTSPROTOCOL') + ']</div>' +
                     '<div class="grid-2" style="margin-top:8px;">' +
                       '<div>' +
                         '<label class="question-label" for="absNotified_' + idx + '">Wanneer &amp; hoe gemeld bij team + docent? *</label>' +
@@ -2742,10 +3394,10 @@
             '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
           '</div>' +
           '<h2 class="step-heading">Individuele verantwoording in Git</h2>' +
-          '<p class="step-subtitle">Elk teamlid levert zijn eigen unieke commit of Pull Request aan. Twee studenten kunnen niet dezelfde link gebruiken.</p>' +
+          '<p class="step-subtitle">Elk teamlid levert zijn eigen unieke commit of ' + term('pull-request', 'Pull Request') + ' aan. Twee studenten kunnen niet dezelfde link gebruiken.</p>' +
 
           '<div class="callout callout-cobalt">' +
-            '<div class="callout-head">[DOCS-AS-CODE REGEL] Ontwerp, ERD &amp; Gebruikerstesten staan ook in Git</div>' +
+            '<div class="callout-head">[' + term('docs-as-code', 'DOCS-AS-CODE') + ' REGEL] Ontwerp, ERD &amp; Gebruikerstesten staan ook in Git</div>' +
             '<div style="font-size:0.87rem;">Code, MySQL-scripts en JSON-databestanden gaan via een PR/commit, maar óók geëxporteerde Figma-schermen (<code>/docs/design/</code>), het technisch ontwerp (<code>/docs/technisch-ontwerp.md</code>) en testresultaten (<code>/docs/testrapport.md</code>).</div>' +
           '</div>' +
 
@@ -2785,23 +3437,23 @@
             '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
           '</div>' +
           '<h2 class="step-heading">Nieuw Team Sprintdoel (' + esc(state.sprintNumber) + ')</h2>' +
-          '<p class="step-subtitle">Kies samen één kleine vertical slice die volgende week donderdag op het scherm werkend te testen is.</p>' +
+          '<p class="step-subtitle">Kies samen één kleine ' + term('vertical-slice', 'vertical slice') + ' die volgende week donderdag op het scherm werkend te testen is.</p>' +
 
           '<div class="question-block">' +
-            '<label class="question-label" for="inpScopeCodes">1. Gekozen MoSCoW-eis(en) (Hoofdstuk 2) &amp; Testscenario (Hoofdstuk 6) *</label>' +
+            '<label class="question-label" for="inpScopeCodes">1. Gekozen ' + term('moscow-eis', 'MoSCoW-eis(en)') + ' (Hoofdstuk 2) &amp; ' + term('testscenario', 'Testscenario') + ' (Hoofdstuk 6) *</label>' +
             '<input type="text" id="inpScopeCodes" value="' + esc(state.scopeCodes) + '" placeholder="Bijv. E1 + E2 / Test T1">' +
             '<div class="field-hint">Klik om codes uit het projectplan toe te voegen of te verwijderen:</div>' +
             '<div class="chip-row">' + quickChips + '</div>' +
           '</div>' +
 
           '<div id="scopeWarnBanner" class="callout callout-amber" style="display:' + (warnScope ? 'block' : 'none') + ';">' +
-            '<div class="callout-head">[SCOPE-WAARSCHUWING: MEER DAN 2 EISEN GEKOZEN]</div>' +
-            '<div style="font-size:0.86rem;">Jullie selecteren nu ' + eCodes.length + ' eisen (' + esc(eCodes.join(', ')) + '). In een sprint van 1 week (4.0 netto lesuren p.p.) is 1 tot maximaal 2 eisen haalbaar.</div>' +
+            '<div class="callout-head">[' + term('scope', 'SCOPE') + '-WAARSCHUWING: MEER DAN 2 EISEN GEKOZEN]</div>' +
+            '<div style="font-size:0.86rem;">Jullie selecteren nu ' + eCodes.length + ' eisen (' + esc(eCodes.join(', ')) + '). In een sprint van 1 week (4.0 ' + term('netto-lesuren', 'netto lesuren') + ' p.p.) is 1 tot maximaal 2 eisen haalbaar.</div>' +
           '</div>' +
 
           '<div class="question-block" style="margin-bottom:0;">' +
             '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:7px;">' +
-              '<label class="question-label" for="inpTeamSprintGoal" style="margin:0;">2. Gezamenlijk Sprintdoel voor komende donderdag *</label>' +
+              '<label class="question-label" for="inpTeamSprintGoal" style="margin:0;">2. Gezamenlijk ' + term('sprintdoel', 'Sprintdoel') + ' voor komende donderdag *</label>' +
               '<button type="button" class="btn btn-sm" id="btnInsertGoalStarter">Gebruik zinsstarter</button>' +
             '</div>' +
             '<textarea id="inpTeamSprintGoal" rows="3" placeholder="Aan het einde van deze sprint kan een [bezoeker/medewerker] op [telefoon/scherm] [welke zichtbare actie uitvoeren en testen].">' + esc(state.teamSprintGoal) + '</textarea>' +
@@ -2850,12 +3502,12 @@
         return (
           '<div class="callout ' + (metrics.activeLayers.length >= 2 ? 'callout-green' : 'callout-amber') + '">' +
             '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
-              '<span class="callout-head" style="margin:0;">TEAM KETEN-DEKKING &amp; TOTALE URENSCOPE (' + metrics.totalHours.toFixed(1) + ' UUR TOTAAL)</span>' +
+              '<span class="callout-head" style="margin:0;">TEAM ' + term('keten-dekking', 'KETEN-DEKKING') + ' &amp; TOTALE URENSCOPE (' + metrics.totalHours.toFixed(1) + ' UUR TOTAAL)</span>' +
               '<div style="display:flex; gap:6px; flex-wrap:wrap;">' + pills + '</div>' +
             '</div>' +
             '<div style="font-size:0.85rem; margin-top:6px;">' +
               (metrics.activeLayers.length >= 2
-                ? 'Goede spreiding over verschillende lagen (' + esc(metrics.activeLayers.join(' + ')) + ') zodat jullie samen een werkende vertical slice opleveren.'
+                ? 'Goede spreiding over verschillende lagen (' + esc(metrics.activeLayers.join(' + ')) + ') zodat jullie samen een werkende ' + term('vertical-slice', 'vertical slice') + ' opleveren.'
                 : 'Let op: alle taken zitten nu in slechts één laag (' + esc(metrics.activeLayers.join(', ') || '-') + '). Controleer of data, logica en weergave wel op elkaar aansluiten.') +
             '</div>' +
           '</div>'
@@ -2864,6 +3516,9 @@
 
       function buildStepTaken(meta, total) {
         var dupIssueMap = getDuplicateIssueUrls();
+        // Begrippen maar één keer per stap markeren (signaleren zonder ruis)
+        var firstAbsentIdx = state.members.findIndex(function (m) { return isAbsentToday(m); });
+        var firstDocsIdx = state.members.findIndex(function (m) { return m.nextLayer === 'DOCS'; });
 
         var cardsHtml = state.members.map(function (m, idx) {
           var displayName = m.fullName.trim() || ('Teamlid 0' + (idx + 1));
@@ -2875,7 +3530,7 @@
 
           var absentBarHtml = isAbsentToday(m)
             ? '<div class="prev-promise-bar ' + (m.sessionAttendance === 'absent_unexcused' ? 'alert' : 'warn') + '">' +
-                '<strong>[LET OP: VANDAAG AFWEZIG BIJ PLANNING]</strong> Wijs een zelfstandige, losgekoppelde taak toe zodat het team dinsdag niet geblokkeerd raakt, maak het GitHub Issue aan op diens naam en deel de link direct in MS Teams.' +
+                '<strong>[LET OP: VANDAAG AFWEZIG BIJ PLANNING]</strong> Wijs een zelfstandige, ' + (idx === firstAbsentIdx ? term('losgekoppelde-taak', 'losgekoppelde taak') : 'losgekoppelde taak') + ' toe zodat het team dinsdag niet geblokkeerd raakt, maak het GitHub Issue aan op diens naam en deel de link direct in MS Teams.' +
               '</div>'
             : '';
 
@@ -2896,7 +3551,7 @@
 
               '<div class="grid-task-top">' +
                 '<div>' +
-                  '<label class="question-label" for="nextLayer_' + idx + '">Taaklaag (geschikt voor SQL én JSON projecten) *</label>' +
+                  '<label class="question-label" for="nextLayer_' + idx + '">' + (idx === 0 ? term('taaklaag', 'Taaklaag') : 'Taaklaag') + ' (geschikt voor SQL én JSON projecten) *</label>' +
                   '<select id="nextLayer_' + idx + '" data-next-layer="' + idx + '">' +
                     TASK_LAYERS.map(function (ly) {
                       return '<option value="' + ly.code + '" ' + (m.nextLayer === ly.code ? 'selected' : '') + '>' + esc(ly.label) + '</option>';
@@ -2921,7 +3576,7 @@
                     ? 'Bijv. Gebruikerstest T1 uitvoeren op 375px en vastleggen in /docs/testrapport.md'
                     : 'Bijv. PHP endpoint /api/concerts.php of /data/items.json filter bouwen') + '">' +
                 '<div id="docsHint_' + idx + '" class="field-hint" style="display:' + (docsNeedsPath ? 'block' : 'none') + '; color:var(--warn-amber-text); font-weight:600;">' +
-                  '[DOCS-AS-CODE TIP] Noem direct het doelbestand in Git, bijv. /docs/design/..., /docs/technisch-ontwerp.md of /docs/testrapport.md.' +
+                  '[' + (idx === firstDocsIdx ? term('docs-as-code', 'DOCS-AS-CODE') : 'DOCS-AS-CODE') + ' TIP] Noem direct het doelbestand in Git, bijv. /docs/design/..., /docs/technisch-ontwerp.md of /docs/testrapport.md.' +
                 '</div>' +
               '</div>' +
 
@@ -2939,7 +3594,7 @@
             '<span class="time-estimate">RICHTTIJD: ' + meta.time + '</span>' +
           '</div>' +
           '<h2 class="step-heading">Verdeel de taken &amp; koppel direct een GitHub Issue</h2>' +
-          '<p class="step-subtitle">Richtlijn: <strong>4.0 netto lesuren</strong> bouwtijd per persoon (dinsdag 2u + donderdag 2u naast de sprintwissel). Maak elk Issue direct aan in GitHub en zet het op de juiste Assignee zodat over taakakkoord nooit discussie ontstaat.</p>' +
+          '<p class="step-subtitle">Richtlijn: <strong>4.0 ' + term('netto-lesuren', 'netto lesuren') + '</strong> bouwtijd per persoon (dinsdag 2u + donderdag 2u naast de sprintwissel). Maak elk ' + term('github-issue', 'Issue') + ' direct aan in GitHub en zet het op de juiste ' + term('assignee', 'Assignee') + ' zodat over taakakkoord nooit discussie ontstaat.</p>' +
 
           cardsHtml +
 
@@ -2948,7 +3603,7 @@
           '</div>' +
 
           '<div class="question-block" style="margin-bottom:0;">' +
-            '<label class="question-label" for="inpScopeAlarm">Optioneel: Gezamenlijk Scope-Alarm / Hulpvraag voor dinsdag</label>' +
+            '<label class="question-label" for="inpScopeAlarm">Optioneel: Gezamenlijk ' + term('scope-alarm', 'Scope-Alarm') + ' / Hulpvraag voor dinsdag</label>' +
             '<input type="text" id="inpScopeAlarm" value="' + esc(state.scopeAlarmNote) + '" placeholder="Waar willen jullie dinsdag tijdens het lesmoment kort over sparren met de docent/opdrachtgever?">' +
           '</div>'
         );
@@ -2996,12 +3651,12 @@
               '<div class="scan-sub">Teamtotaal: ' + metrics.totalHours.toFixed(1) + ' lesuren</div>' +
             '</div>' +
             '<div class="scan-card ' + metrics.ketenState + '">' +
-              '<span class="scan-label">3. KETEN-DEKKING</span>' +
+              '<span class="scan-label">3. ' + term('keten-dekking', 'KETEN-DEKKING') + '</span>' +
               '<div class="scan-value">' + esc(metrics.activeLayers.join(' + ') || 'GEEN') + '</div>' +
               '<div class="scan-sub">' + metrics.activeLayers.length + ' van 4 lagen actief</div>' +
             '</div>' +
             '<div class="scan-card ' + metrics.bewijsState + '">' +
-              '<span class="scan-label">4. INDIVIDUEEL BEWIJS</span>' +
+              '<span class="scan-label">4. ' + term('git-bewijs', 'INDIVIDUEEL BEWIJS') + '</span>' +
               '<div class="scan-value">' + esc(bewijsVal) + '</div>' +
               '<div class="scan-sub">' + esc(bewijsSub) + '</div>' +
             '</div>' +
@@ -3081,7 +3736,7 @@
             '<span class="time-estimate">DOCENT-SCAN &amp; TEAMS EXPORT</span>' +
           '</div>' +
           '<h2 class="step-heading">10-Seconden Docent-Scan &amp; Export</h2>' +
-          '<p class="step-subtitle">Controleer jullie overzicht. Deze vier scanblokken komen bovenaan jullie gezamenlijke Team-PDF te staan.</p>' +
+          '<p class="step-subtitle">Controleer jullie overzicht. Deze vier ' + term('docent-scan', 'scanblokken') + ' komen bovenaan jullie gezamenlijke Team-PDF te staan.</p>' +
 
           renderDocentScanbarHtml(metrics) +
 
@@ -3425,9 +4080,40 @@
         ensureValidCurrentStep();
         renderHeaderAndStepper();
         renderActiveStep();
+        // Open uitlegpaneel actueel houden (bijv. voorbeeld past zich aan gekozen project aan)
+        if (activeTermKey) renderTermPanel(activeTermKey);
+      }
+
+      function bindTermEvents() {
+        document.addEventListener('click', function (e) {
+          var trigger = e.target.closest('[data-term]');
+          if (!trigger) return;
+          e.preventDefault();
+          var key = trigger.getAttribute('data-term');
+          var panel = document.getElementById('termPanel');
+          if (activeTermKey === key && !panel.hidden && !panel.contains(trigger)) {
+            closeTerm();
+          } else {
+            openTerm(key, trigger);
+          }
+        });
+
+        document.getElementById('btnCloseTerm').addEventListener('click', closeTerm);
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && activeTermKey) closeTerm();
+        });
+
+        window.addEventListener('resize', function () {
+          if (activeTermKey) positionTermPanel();
+        });
+        window.addEventListener('scroll', function () {
+          if (activeTermKey) positionTermPanel();
+        }, { passive: true });
       }
 
       function bindEvents() {
+        bindTermEvents();
         document.querySelectorAll('[data-header-mode]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var newMode = btn.getAttribute('data-header-mode');
